@@ -1,1 +1,0 @@
-# hadis-ravileri-cografyasi
