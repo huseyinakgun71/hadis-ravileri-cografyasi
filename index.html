@@ -100,7 +100,7 @@
             <i data-lucide="compass" class="w-5 h-5"></i>
           </div>
           <div>
-            <div class="font-serif font-bold text-sm sm:text-base tracking-tight leading-tight text-white">Hadis Râvileri Coğrafyası</div>
+            <div data-i18n="brandTitle" class="font-serif font-bold text-sm sm:text-base tracking-tight leading-tight text-white">Hadis Râvileri Coğrafyası</div>
             <div class="text-[11px] text-amber-200/80 hidden sm:block">OMÜ BAP • PYO.ILH.1908.22.004</div>
           </div>
         </button>
@@ -109,33 +109,39 @@
         <nav class="hidden md:flex items-center gap-1" aria-label="Ana Menü">
           <button type="button" data-tab="database" class="tab-btn active px-3.5 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white flex items-center gap-2">
             <i data-lucide="database" class="w-4 h-4"></i>
-            <span>Veri Tabanı</span>
+            <span data-i18n="navDatabase">Veri Tabanı</span>
           </button>
           <button type="button" data-tab="map" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white flex items-center gap-2">
             <i data-lucide="map" class="w-4 h-4"></i>
-            <span>Coğrafi Atlas</span>
+            <span data-i18n="navMap">Coğrafi Atlas</span>
           </button>
           <button type="button" data-tab="analytics" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white flex items-center gap-2">
             <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-            <span>Analiz & Grafikler</span>
+            <span data-i18n="navAnalytics">Analiz & Grafikler</span>
           </button>
           <button type="button" data-tab="about" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white flex items-center gap-2">
             <i data-lucide="book-open" class="w-4 h-4"></i>
-            <span>Proje & Bulgular</span>
+            <span data-i18n="navAbout">Proje & Bulgular</span>
           </button>
         </nav>
 
-        <!-- Mobil Menü Düğmesi -->
-        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10 focus:outline-none" aria-label="Menüyü Aç">
-          <i data-lucide="menu" class="w-6 h-6"></i>
-        </button>
+        <!-- Dil Seçici (TR / EN) & Mobil Menü -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="inline-flex items-center rounded-lg bg-white/10 border border-white/15 p-0.5 text-xs font-semibold" role="group" aria-label="Language / Dil">
+            <button type="button" data-site-lang="tr" class="site-lang-btn px-2 py-1 rounded-md bg-antiqueGold text-white transition">TR</button>
+            <button type="button" data-site-lang="en" class="site-lang-btn px-2 py-1 rounded-md text-slate-200 hover:text-white transition">EN</button>
+          </div>
+          <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10 focus:outline-none" aria-label="Menüyü Aç">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- Mobil Açılır Menü -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-emeraldInk px-4 py-2 space-y-1">
       <button type="button" data-tab="database" class="mobile-tab-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-amber-200 bg-white/10 flex items-center gap-2">
-        <i data-lucide="database" class="w-4 h-4"></i><span>Veri Tabanı (702 Râvi)</span>
+        <i data-lucide="database" class="w-4 h-4"></i><span data-i18n="navDatabaseMobile">Veri Tabanı (702 Râvi)</span>
       </button>
       <button type="button" data-tab="map" class="mobile-tab-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 flex items-center gap-2">
         <i data-lucide="map" class="w-4 h-4"></i><span>Coğrafi Atlas</span>
@@ -159,14 +165,14 @@
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div class="min-w-0 flex-1">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-antiqueGold/20 border border-antiqueGold/40 text-amber-200 text-xs font-medium mb-3">
-            <span>T.C. Ondokuz Mayıs Üniversitesi</span>
+            <span data-i18n="heroUni">T.C. Ondokuz Mayıs Üniversitesi</span>
             <span class="opacity-50">•</span>
-            <span>Proje No: PYO.ILH.1908.22.004</span>
+            <span data-i18n="heroProjectNo">Proje No: PYO.ILH.1908.22.004</span>
           </div>
-          <h1 class="font-serif text-2xl sm:text-3xl lg:text-[29px] xl:text-[32px] font-bold tracking-tight text-white leading-snug lg:whitespace-nowrap">
+          <h1 data-i18n="heroTitle" class="font-serif text-2xl sm:text-3xl lg:text-[29px] xl:text-[32px] font-bold tracking-tight text-white leading-snug lg:whitespace-nowrap">
             Hadis Râvileri Coğrafyası Veri Tabanı
           </h1>
-          <p class="mt-2.5 text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-2xl">
+          <p data-i18n-html="heroDesc" class="mt-2.5 text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-2xl">
             Zehebî'nin <em class="text-amber-200 not-italic font-medium">Tezkiretü'l-huffâz</em> eserindeki ilk 10 tabakada yer alan 702 hadis hâfızının yaşadıkları şehirler, <em class="text-amber-200/90">er-rihle</em> yolculukları ve bölgelerarası hoca-talebe rivayet ağı.
           </p>
         </div>
@@ -174,24 +180,24 @@
         <!-- Özet KPI Kartları -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 shrink-0">
           <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2.5">
-            <div class="text-xs text-amber-200/90 font-medium">İncelenen Râvi</div>
+            <div data-i18n="kpiRavilerLabel" class="text-xs text-amber-200/90 font-medium">İncelenen Râvi</div>
             <div id="kpiRaviler" class="text-xl sm:text-2xl font-bold text-white mt-0.5">702</div>
-            <div class="text-[11px] text-slate-300">1–10. Tabaka</div>
+            <div data-i18n="kpiRavilerSub" class="text-[11px] text-slate-300">1–10. Tabaka</div>
           </div>
           <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2.5">
-            <div class="text-xs text-amber-200/90 font-medium">Belde / Şehir</div>
+            <div data-i18n="kpiCitiesLabel" class="text-xs text-amber-200/90 font-medium">Belde / Şehir</div>
             <div id="kpiCities" class="text-xl sm:text-2xl font-bold text-white mt-0.5">168</div>
-            <div class="text-[11px] text-slate-300">Endülüs–Mâverâünnehir</div>
+            <div data-i18n="kpiCitiesSub" class="text-[11px] text-slate-300">Endülüs–Mâverâünnehir</div>
           </div>
           <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2.5">
-            <div class="text-xs text-amber-200/90 font-medium">Hoca-Talebe Bağı</div>
+            <div data-i18n="kpiEdgesLabel" class="text-xs text-amber-200/90 font-medium">Hoca-Talebe Bağı</div>
             <div id="kpiEdges" class="text-xl sm:text-2xl font-bold text-white mt-0.5">4.655</div>
-            <div class="text-[11px] text-slate-300">İlk 10 Hoca Kaydı</div>
+            <div data-i18n="kpiEdgesSub" class="text-[11px] text-slate-300">İlk 10 Hoca Kaydı</div>
           </div>
           <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2.5">
-            <div class="text-xs text-amber-200/90 font-medium">Rivayet Toplamı</div>
+            <div data-i18n="kpiNarrationsLabel" class="text-xs text-amber-200/90 font-medium">Rivayet Toplamı</div>
             <div id="kpiNarrations" class="text-xl sm:text-2xl font-bold text-white mt-0.5">299.965</div>
-            <div class="text-[11px] text-slate-300">Cevâmiu'l-kelim Verisi</div>
+            <div data-i18n="kpiNarrationsSub" class="text-[11px] text-slate-300">Cevâmiu'l-kelim Verisi</div>
           </div>
         </div>
       </div>
@@ -209,7 +215,7 @@
           <div class="md:col-span-5 relative">
             <label for="searchInput" class="sr-only">Râvi, Arapça isim, şehir veya hoca ara</label>
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="searchInput" type="text" placeholder="Râvi adı, Arapça isim, şehir veya hoca ara (örn. Buhârî, Medine, Şu'be)..." class="w-full pl-10 pr-9 py-2.5 text-sm bg-parchment/60 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-antiqueGold focus:border-antiqueGold">
+            <input id="searchInput" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Râvi adı, Arapça isim, şehir veya hoca ara (örn. Buhârî, Medine, Şu'be)..." class="w-full pl-10 pr-9 py-2.5 text-sm bg-parchment/60 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-antiqueGold focus:border-antiqueGold">
             <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700" aria-label="Aramayı temizle">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
@@ -218,24 +224,24 @@
           <div class="md:col-span-2">
             <label for="nisbetSelect" class="sr-only">Nisbet Edildiği Şehir</label>
             <select id="nisbetSelect" class="w-full px-3 py-2.5 text-sm bg-parchment/60 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-antiqueGold">
-              <option value="all">Nisbet: Tümü</option>
+              <option data-i18n="nisbetAll" value="all">Nisbet: Tümü</option>
             </select>
           </div>
 
           <div class="md:col-span-2">
             <label for="visitedSelect" class="sr-only">Gittiği Belde</label>
             <select id="visitedSelect" class="w-full px-3 py-2.5 text-sm bg-parchment/60 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-antiqueGold">
-              <option value="all">Gittiği Belde: Tümü</option>
+              <option data-i18n="visitedAll" value="all">Gittiği Belde: Tümü</option>
             </select>
           </div>
 
           <div class="md:col-span-3">
             <label for="sortSelect" class="sr-only">Sıralama</label>
             <select id="sortSelect" class="w-full px-3 py-2.5 text-sm bg-parchment/60 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-antiqueGold">
-              <option value="id">Sırala: Tezkire Tabaka Sırası</option>
-              <option value="rivayet_desc">Sırala: En Çok Rivayet Kaydı</option>
-              <option value="cities_desc">Sırala: En Çok Belde Ziyareti</option>
-              <option value="name_asc">Sırala: Alfabetik (A–Z)</option>
+              <option data-i18n="sortId" value="id">Sırala: Tezkire Tabaka Sırası</option>
+              <option data-i18n="sortRivayet" value="rivayet_desc">Sırala: En Çok Rivayet Kaydı</option>
+              <option data-i18n="sortCities" value="cities_desc">Sırala: En Çok Belde Ziyareti</option>
+              <option data-i18n="sortName" value="name_asc">Sırala: Alfabetik (A–Z)</option>
             </select>
           </div>
         </div>
@@ -256,11 +262,11 @@
           <div id="pageInfoTop" class="text-xs text-slate-500 mr-1">Sayfa 1 / 30</div>
           <button id="resetFiltersBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-stone-200 hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5 shadow-2xs">
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            <span>Sıfırla</span>
+            <span data-i18n="btnReset">Sıfırla</span>
           </button>
           <button id="exportCsvBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-white bg-emeraldInk hover:bg-deepTeal rounded-lg transition flex items-center gap-1.5 shadow-2xs">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>CSV İndir</span>
+            <span data-i18n="btnCsv">CSV İndir</span>
           </button>
         </div>
       </div>
@@ -272,13 +278,13 @@
             <thead>
               <tr class="bg-parchmentDark/70 border-b border-stone-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
                 <th class="py-3 px-4 w-14">No</th>
-                <th class="py-3 px-4">Meşhur İsmi / Arapça</th>
-                <th class="py-3 px-3 w-32 whitespace-nowrap">Tabaka</th>
-                <th class="py-3 px-3 w-32 hidden sm:table-cell">Doğum / Vefat</th>
-                <th class="py-3 px-3 w-36">Nisbet Şehri</th>
-                <th class="py-3 px-4 hidden lg:table-cell">Gittiği ve Yaşadığı Beldeler</th>
-                <th class="py-3 px-3 w-44 text-right hidden md:table-cell">Rivayet <span class="text-[10px] font-normal lowercase tracking-normal">(tekrarlarıyla)</span> / Hoca</th>
-                <th class="py-3 px-4 w-24 text-right">Detay</th>
+                <th data-i18n="thName" class="py-3 px-4">Meşhur İsmi / Arapça</th>
+                <th data-i18n="thTabaka" class="py-3 px-3 w-32 whitespace-nowrap">Tabaka</th>
+                <th data-i18n="thDates" class="py-3 px-3 w-32 hidden sm:table-cell">Doğum / Vefat</th>
+                <th data-i18n="thNisbet" class="py-3 px-3 w-36">Nisbet Şehri</th>
+                <th data-i18n="thVisited" class="py-3 px-4 hidden lg:table-cell">Gittiği ve Yaşadığı Beldeler</th>
+                <th data-i18n-html="thRivayet" class="py-3 px-3 w-44 text-right hidden md:table-cell">Rivayet <span class="text-[10px] font-normal lowercase tracking-normal">(tekrarlarıyla)</span> / Hoca</th>
+                <th data-i18n="thDetail" class="py-3 px-4 w-24 text-right">Detay</th>
               </tr>
             </thead>
             <tbody id="narratorTableBody" class="divide-y divide-stone-100 text-sm"></tbody>
@@ -286,19 +292,19 @@
         </div>
         <div id="emptyState" class="hidden py-14 px-4 text-center">
           <i data-lucide="search-x" class="w-10 h-10 text-stone-300 mx-auto mb-3"></i>
-          <p class="font-medium text-slate-700">Seçilen kriterlere uygun râvi bulunamadı.</p>
-          <p class="text-xs text-slate-500 mt-1">Arama terimini değiştirmeyi veya filtreleri sıfırlamayı deneyebilirsiniz.</p>
+          <p data-i18n="emptyTitle" class="font-medium text-slate-700">Seçilen kriterlere uygun râvi bulunamadı.</p>
+          <p data-i18n="emptyDesc" class="text-xs text-slate-500 mt-1">Arama terimini değiştirmeyi veya filtreleri sıfırlamayı deneyebilirsiniz.</p>
         </div>
       </div>
 
       <!-- Sayfalama -->
       <div id="paginationBar" class="flex flex-wrap items-center justify-between gap-3 pt-1">
         <button id="prevPageBtn" type="button" class="px-3.5 py-2 text-sm font-medium bg-white border border-stone-300 rounded-xl hover:bg-parchment disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
-          <i data-lucide="chevron-left" class="w-4 h-4"></i><span>Önceki</span>
+          <i data-lucide="chevron-left" class="w-4 h-4"></i><span data-i18n="btnPrev">Önceki</span>
         </button>
         <div id="pageNumbers" class="flex items-center gap-1 flex-wrap justify-center"></div>
         <button id="nextPageBtn" type="button" class="px-3.5 py-2 text-sm font-medium bg-white border border-stone-300 rounded-xl hover:bg-parchment disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
-          <span>Sonraki</span><i data-lucide="chevron-right" class="w-4 h-4"></i>
+          <span data-i18n="btnNext">Sonraki</span><i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
       </div>
     </section>
@@ -308,14 +314,14 @@
       <!-- Harita Kontrol Çubuğu -->
       <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-4 flex flex-wrap items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Gösterge:</span>
-          <button type="button" data-map-metric="nisbet" class="map-metric-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-deepTeal text-white transition">Nisbet Edilen Râvi</button>
-          <button type="button" data-map-metric="visited" class="map-metric-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">Ziyaret / Rihle Yoğunluğu</button>
+          <span data-i18n="mapMetricLabel" class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Gösterge:</span>
+          <button type="button" data-i18n="mapMetricNisbet" data-map-metric="nisbet" class="map-metric-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-deepTeal text-white transition">Nisbet Edilen Râvi</button>
+          <button type="button" data-i18n="mapMetricVisited" data-map-metric="visited" class="map-metric-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">Ziyaret / Rihle Yoğunluğu</button>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
           <div class="flex items-center gap-2">
-            <label for="mapTabakaSelect" class="text-xs font-semibold text-slate-600">Tabaka:</label>
+            <label data-i18n="mapTabakaLabel" for="mapTabakaSelect" class="text-xs font-semibold text-slate-600">Tabaka:</label>
             <select id="mapTabakaSelect" class="px-2.5 py-1.5 text-xs bg-parchment border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-antiqueGold">
               <option value="all">Tüm Tabakalar (1–10)</option>
               <option value="1">1. Tabaka (Sahâbe)</option>
@@ -338,7 +344,7 @@
 
           <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
             <input id="toggleRoutesCheckbox" type="checkbox" checked class="rounded border-stone-300 text-deepTeal focus:ring-antiqueGold">
-            <span>Rivayet Ağını Göster</span>
+            <span data-i18n="mapShowRoutes">Rivayet Ağını Göster</span>
           </label>
         </div>
       </div>
@@ -348,7 +354,7 @@
         <div class="lg:col-span-8 bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden flex flex-col">
           <div class="px-4 py-3 border-b border-stone-100 flex items-center justify-between bg-parchment/50">
             <div>
-              <h2 class="font-serif font-bold text-sm sm:text-base text-deepTeal">İslam Coğrafyası Hadis Rivayet ve Rihle Atlası</h2>
+              <h2 data-i18n="mapHeading" class="font-serif font-bold text-sm sm:text-base text-deepTeal">İslam Coğrafyası Hadis Rivayet ve Rihle Atlası</h2>
               <p id="mapSubtitle" class="text-xs text-slate-500">Endülüs'ten Mâverâünnehir'e 21 temel ilim merkezi — şehir seçmek için noktalara tıklayın</p>
             </div>
             <div class="flex items-center gap-1.5">
@@ -368,7 +374,7 @@
               <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#9F1239] inline-block"></span> Horasan & Mâverâünnehir</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#1D4ED8] inline-block"></span> Şam / Mısır / Diğer</span>
             </div>
-            <span>Daire boyutu seçili tabakadaki yoğunluğu gösterir</span>
+            <span data-i18n="mapLegendHint">Daire boyutu seçili tabakadaki yoğunluğu gösterir</span>
           </div>
         </div>
 
@@ -385,29 +391,29 @@
 
             <div class="grid grid-cols-2 gap-3">
               <div class="bg-parchment rounded-xl p-3 border border-stone-200/70">
-                <div class="text-[11px] text-slate-500 font-medium">Nisbet Edilen Râvi</div>
+                <div data-i18n="cityNisbetLabel" class="text-[11px] text-slate-500 font-medium">Nisbet Edilen Râvi</div>
                 <div id="cityNisbetCount" class="text-2xl font-bold text-deepTeal mt-0.5">58</div>
               </div>
               <div class="bg-parchment rounded-xl p-3 border border-stone-200/70">
-                <div class="text-[11px] text-slate-500 font-medium">Ziyaret / Rihle</div>
+                <div data-i18n="cityVisitedLabel" class="text-[11px] text-slate-500 font-medium">Ziyaret / Rihle</div>
                 <div id="cityVisitedCount" class="text-2xl font-bold text-antiqueGold mt-0.5">242</div>
               </div>
             </div>
 
             <div>
-              <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">En Yoğun Bağlantılı İlim Merkezleri</h4>
+              <h4 data-i18n="cityConnsHeading" class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">En Yoğun Bağlantılı İlim Merkezleri</h4>
               <div id="cityConnectionsList" class="flex flex-wrap gap-1.5"></div>
             </div>
 
             <div>
-              <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Öne Çıkan Râviler</h4>
+              <h4 data-i18n="cityNarratorsHeading" class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Öne Çıkan Râviler</h4>
               <div id="cityNarratorsList" class="space-y-1.5 max-h-56 overflow-y-auto custom-scroll pr-1"></div>
             </div>
           </div>
 
           <button id="filterByMapCityBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-deepTeal hover:bg-emeraldInk text-white text-sm font-medium transition flex items-center justify-center gap-2">
             <i data-lucide="filter" class="w-4 h-4"></i>
-            <span>Bu Şehrin Râvilerini Veri Tabanında Gör</span>
+            <span data-i18n="btnFilterMapCity">Bu Şehrin Râvilerini Veri Tabanında Gör</span>
           </button>
         </div>
       </div>
@@ -418,8 +424,8 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5">
           <div class="mb-3">
-            <h3 class="font-serif font-bold text-base text-deepTeal">Tabakalara Göre Râvi Dağılımı (1–10. Tabaka)</h3>
-            <p class="text-xs text-slate-500 mt-0.5">8. tabaka 128 hâfızla en yoğun dönemdir; 10. tabaka Nesâî'ye kadar (58 râvi) incelenmiştir.</p>
+            <h3 data-i18n="chartTabakaTitle" class="font-serif font-bold text-base text-deepTeal">Tabakalara Göre Râvi Dağılımı (1–10. Tabaka)</h3>
+            <p data-i18n="chartTabakaSub" class="text-xs text-slate-500 mt-0.5">8. tabaka 128 hâfızla en yoğun dönemdir; 10. tabaka Nesâî'ye kadar (58 râvi) incelenmiştir.</p>
           </div>
           <div class="relative h-72">
             <canvas id="tabakaChart"></canvas>
@@ -428,8 +434,8 @@
 
         <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5">
           <div class="mb-3">
-            <h3 class="font-serif font-bold text-base text-deepTeal">Bölgelerin Tabakalara Göre Tarihsel Kayması</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Ağırlık merkezinin Hicaz'dan (1. Tabaka) Irak'a (4–8. Tabaka) ve Horasan/Mâverâünnehir'e (8–10. Tabaka) geçişi.</p>
+            <h3 data-i18n="chartRegionTitle" class="font-serif font-bold text-base text-deepTeal">Bölgelerin Tabakalara Göre Tarihsel Kayması</h3>
+            <p data-i18n="chartRegionSub" class="text-xs text-slate-500 mt-0.5">Ağırlık merkezinin Hicaz'dan (1. Tabaka) Irak'a (4–8. Tabaka) ve Horasan/Mâverâünnehir'e (8–10. Tabaka) geçişi.</p>
           </div>
           <div class="relative h-72">
             <canvas id="regionShiftChart"></canvas>
@@ -438,8 +444,8 @@
 
         <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5">
           <div class="mb-3">
-            <h3 class="font-serif font-bold text-base text-deepTeal">En Çok Râvi Nisbet Edilen İlk 12 Şehir</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Râvilerin asli nisbet şehirlerine göre dağılımı (Excel veri tabanı).</p>
+            <h3 data-i18n="chartNisbetTitle" class="font-serif font-bold text-base text-deepTeal">En Çok Râvi Nisbet Edilen İlk 12 Şehir</h3>
+            <p data-i18n="chartNisbetSub" class="text-xs text-slate-500 mt-0.5">Râvilerin asli nisbet şehirlerine göre dağılımı (Excel veri tabanı).</p>
           </div>
           <div class="relative h-80">
             <canvas id="topNisbetChart"></canvas>
@@ -448,8 +454,8 @@
 
         <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5">
           <div class="mb-3">
-            <h3 class="font-serif font-bold text-base text-deepTeal">En Çok Ziyaret Edilen İlk 12 İlim Merkezi</h3>
-            <p class="text-xs text-slate-500 mt-0.5">er-Rihle fî talebi'l-hadîs yolculuklarında en sık uğranan şehirler.</p>
+            <h3 data-i18n="chartVisitedTitle" class="font-serif font-bold text-base text-deepTeal">En Çok Ziyaret Edilen İlk 12 İlim Merkezi</h3>
+            <p data-i18n="chartVisitedSub" class="text-xs text-slate-500 mt-0.5">er-Rihle fî talebi'l-hadîs yolculuklarında en sık uğranan şehirler.</p>
           </div>
           <div class="relative h-80">
             <canvas id="topVisitedChart"></canvas>
@@ -460,14 +466,14 @@
       <!-- Liderlik Tabloları -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5">
-          <h3 class="font-serif font-bold text-base text-deepTeal mb-1">En Çok Rivayet Alınan İlk 10 Hoca</h3>
-          <p class="text-xs text-slate-500 mb-4">702 râvinin ilk 10 hoca listesinde en sık yer alan âlimler (tıklayarak inceleyin).</p>
+          <h3 data-i18n="topTeachersTitle" class="font-serif font-bold text-base text-deepTeal mb-1">En Çok Rivayet Alınan İlk 10 Hoca</h3>
+          <p data-i18n="topTeachersSub" class="text-xs text-slate-500 mb-4">702 râvinin ilk 10 hoca listesinde en sık yer alan âlimler (tıklayarak inceleyin).</p>
           <div id="topTeachersList" class="divide-y divide-stone-100"></div>
         </div>
 
         <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5">
-          <h3 class="font-serif font-bold text-base text-deepTeal mb-1">En Geniş Rihle Ağına Sahip İlk 10 Râvi</h3>
-          <p class="text-xs text-slate-500 mb-4">En fazla farklı belde ve şehirde bulunmuş hadis hâfızları.</p>
+          <h3 data-i18n="topTravelersTitle" class="font-serif font-bold text-base text-deepTeal mb-1">En Geniş Rihle Ağına Sahip İlk 10 Râvi</h3>
+          <p data-i18n="topTravelersSub" class="text-xs text-slate-500 mb-4">En fazla farklı belde ve şehirde bulunmuş hadis hâfızları.</p>
           <div id="topTravelersList" class="divide-y divide-stone-100"></div>
         </div>
       </div>
@@ -479,7 +485,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-8 bg-white rounded-2xl border border-stone-200/90 shadow-sm p-6 space-y-4">
           <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-3">
-            <h2 class="font-serif text-lg font-bold text-deepTeal">Proje Özeti & Kapsamı</h2>
+            <h2 data-i18n="aboutSummaryTitle" class="font-serif text-lg font-bold text-deepTeal">Proje Özeti & Kapsamı</h2>
             <div class="inline-flex rounded-lg bg-stone-100 p-0.5 text-xs font-semibold">
               <button type="button" data-lang="tr" class="abstract-lang-btn px-3 py-1 rounded-md bg-white text-deepTeal shadow-sm">Türkçe</button>
               <button type="button" data-lang="en" class="abstract-lang-btn px-3 py-1 rounded-md text-slate-600">English</button>
@@ -514,7 +520,7 @@
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-amber-200 text-xs font-semibold uppercase tracking-wider">
               <i data-lucide="award" class="w-4 h-4"></i>
-              <span>Proje Künyesi &amp; Onay Bilgileri</span>
+              <span data-i18n="aboutMetaTitle">Proje Künyesi &amp; Onay Bilgileri</span>
             </div>
             <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">Tamamlandı (D7)</span>
           </div>
@@ -557,7 +563,7 @@
 
       <!-- Gereç ve Yöntem -->
       <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-6 space-y-4">
-        <h2 class="font-serif text-lg font-bold text-deepTeal">Gereç, Yöntem ve Temel Metodolojik Tespitler</h2>
+        <h2 data-i18n="aboutMethodTitle" class="font-serif text-lg font-bold text-deepTeal">Gereç, Yöntem ve Temel Metodolojik Tespitler</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
           <div class="bg-parchment rounded-xl p-4 border border-stone-200/70">
             <div class="font-semibold text-deepTeal mb-1.5 flex items-center gap-2">
@@ -594,7 +600,7 @@
       <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-serif text-lg font-bold text-deepTeal">Tabakalara Göre Tarihsel ve Coğrafi Bulgular</h2>
+            <h2 data-i18n="aboutFindingsTitle" class="font-serif text-lg font-bold text-deepTeal">Tabakalara Göre Tarihsel ve Coğrafi Bulgular</h2>
             <p class="text-xs text-slate-500 mt-0.5">Proje raporunun 4. bölümünde (Bulgular ve Sonuç) tespit edilen 10 tabakanın coğrafi dönüşümü.</p>
           </div>
         </div>
@@ -603,7 +609,7 @@
 
       <!-- Kaynakça -->
       <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-6 space-y-3">
-        <h2 class="font-serif text-lg font-bold text-deepTeal">Kaynakça</h2>
+        <h2 data-i18n="aboutBibTitle" class="font-serif text-lg font-bold text-deepTeal">Kaynakça</h2>
         <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-5">
           <li>Akgün, Hüseyin, <em>Hadis Rivayet Coğrafyası</em>, İstanbul: İfav, 2019.</li>
           <li>Akgün, Hüseyin, <em>Sahâbe Coğrafyası</em>, Gece Kitaplığı, 2015.</li>
@@ -633,12 +639,12 @@
         </div>
       </div>
       <div class="text-center md:text-right text-slate-300">
-        <div>
+        <div data-i18n-html="footerLicense">
           <span>© 2023–2026 • Bu çalışma </span>
           <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="text-amber-200 underline hover:text-white font-medium">CC BY-NC 4.0</a>
           <span> lisansı ile sunulmaktadır (kaynak göstermek şartıyla ticari olmayan kullanıma açıktır).</span>
         </div>
-        <div class="text-slate-400 mt-1">
+        <div data-i18n-html="footerGemini" class="text-slate-400 mt-1">
           Web arayüzü ve veri görselleştirme <span class="text-slate-200 font-medium">Google Gemini</span> desteğiyle geliştirilmiştir.
         </div>
       </div>
@@ -668,33 +674,33 @@
         <!-- Temel Künye -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-parchment rounded-xl p-3 border border-stone-200/70">
-            <div class="text-[11px] text-slate-500">Doğum Tarihi</div>
+            <div data-i18n="modalBirthLabel" class="text-[11px] text-slate-500">Doğum Tarihi</div>
             <div id="modalBirth" class="text-sm font-semibold text-slate-800 mt-0.5">—</div>
           </div>
           <div class="bg-parchment rounded-xl p-3 border border-stone-200/70">
-            <div class="text-[11px] text-slate-500">Vefat Tarihi</div>
+            <div data-i18n="modalDeathLabel" class="text-[11px] text-slate-500">Vefat Tarihi</div>
             <div id="modalDeath" class="text-sm font-semibold text-slate-800 mt-0.5">—</div>
           </div>
           <div class="bg-parchment rounded-xl p-3 border border-stone-200/70">
-            <div class="text-[11px] text-slate-500">Nisbet Edildiği Şehir</div>
+            <div data-i18n="modalNisbetLabel" class="text-[11px] text-slate-500">Nisbet Edildiği Şehir</div>
             <div id="modalNisbet" class="text-sm font-semibold text-deepTeal mt-0.5">—</div>
           </div>
           <div class="bg-parchment rounded-xl p-3 border border-stone-200/70">
-            <div class="text-[11px] text-slate-500">Toplam Rivayet Kaydı</div>
+            <div data-i18n="modalRivayetLabel" class="text-[11px] text-slate-500">Toplam Rivayet Kaydı</div>
             <div id="modalTotalRivayet" class="text-sm font-semibold text-antiqueGold mt-0.5">0</div>
           </div>
         </div>
 
         <!-- Gittiği ve Yaşadığı Beldeler -->
         <div>
-          <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Gittiği ve Yaşadığı Beldeler (er-Rihle)</h4>
+          <h4 data-i18n="modalVisitedTitle" class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Gittiği ve Yaşadığı Beldeler (er-Rihle)</h4>
           <div id="modalVisitedPills" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <!-- Hocaları ve Rivayet Ağı -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Hocaları, Nisbet Şehirleri ve Rivayet Sayıları</h4>
+            <h4 data-i18n="modalTeachersTitle" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Hocaları, Nisbet Şehirleri ve Rivayet Sayıları</h4>
             <span id="modalTeachersCount" class="text-xs text-slate-500"></span>
           </div>
           <div id="modalTeachersWrap" class="border border-stone-200 rounded-xl overflow-hidden"></div>
@@ -702,7 +708,7 @@
 
         <!-- Veri Tabanındaki Talebeleri (Ters Arama) -->
         <div id="modalStudentsSection" class="hidden">
-          <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Bu Râviden Rivayet Alan Hâfızlar (1–10. Tabaka Veri Tabanında)</h4>
+          <h4 data-i18n="modalStudentsTitle" class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Bu Râviden Rivayet Alan Hâfızlar (1–10. Tabaka Veri Tabanında)</h4>
           <div id="modalStudentsPills" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
@@ -711,9 +717,9 @@
       <div class="px-5 py-3 bg-parchment/70 border-t border-stone-200 flex items-center justify-between gap-3">
         <button id="copyCitationBtn" type="button" class="px-3.5 py-2 text-xs font-semibold text-deepTeal bg-white border border-stone-300 hover:bg-stone-100 rounded-xl transition flex items-center gap-1.5">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-          <span>Künye Kopyala</span>
+          <span data-i18n="modalCopyBtn">Künye Kopyala</span>
         </button>
-        <button id="closeModalFooterBtn" type="button" class="px-4 py-2 text-xs font-semibold text-white bg-deepTeal hover:bg-emeraldInk rounded-xl transition">
+        <button id="closeModalFooterBtn" type="button" data-i18n="modalCloseBtn" class="px-4 py-2 text-xs font-semibold text-white bg-deepTeal hover:bg-emeraldInk rounded-xl transition">
           Kapat
         </button>
       </div>
@@ -1013,7 +1019,7 @@
       if (state.page > totalPages) state.page = totalPages;
 
       document.getElementById('resultCount').textContent = total.toLocaleString('tr-TR');
-      document.getElementById('pageInfoTop').textContent = `Sayfa ${state.page} / ${totalPages}`;
+      document.getElementById('pageInfoTop').textContent = currentLang === 'en' ? `Page ${state.page} / ${totalPages}` : `Sayfa ${state.page} / ${totalPages}`;
 
       // Aktif filtre özeti
       const parts = [];
@@ -1063,7 +1069,7 @@
               </td>
               <td class="py-3 px-3">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-200/70 whitespace-nowrap">
-                  ${r.t}. Tabaka
+                  ${currentLang === 'en' ? `Gen. ${r.t}` : `${r.t}. Tabaka`}
                 </span>
               </td>
               <td class="py-3 px-3 text-xs text-slate-600 hidden sm:table-cell">${escapeHtml(dates)}</td>
@@ -1078,11 +1084,11 @@
               </td>
               <td class="py-3 px-3 text-right hidden md:table-cell">
                 <div class="text-xs font-semibold text-slate-800">${r.tr > 0 ? r.tr.toLocaleString('tr-TR') : '—'}</div>
-                <div class="text-[11px] text-slate-500">${r.t === 1 ? '—' : `${r.tc.length} hoca`}</div>
+                <div class="text-[11px] text-slate-500">${r.t === 1 ? '—' : `${r.tc.length} ${currentLang === 'en' ? 'teachers' : 'hoca'}`}</div>
               </td>
               <td class="py-3 px-4 text-right">
                 <button type="button" data-open-id="${r.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-deepTeal bg-parchmentDark hover:bg-antiqueGold hover:text-white transition">
-                  İncele
+                  ${currentLang === 'en' ? 'Details' : 'İncele'}
                 </button>
               </td>
             </tr>
@@ -1114,27 +1120,34 @@
       const r = DATA.find(x => x.id === Number(id));
       if (!r) return;
       state.selectedNarratorId = r.id;
+      const isEn = currentLang === 'en';
+      const locale = isEn ? 'en-US' : 'tr-TR';
+      const unspec = isEn ? 'Unspecified' : 'Belirtilmemiş';
 
-      document.getElementById('modalTabakaBadge').textContent = `${TABAKA_META[r.t].name} • ${TABAKA_META[r.t].desc}`;
-      document.getElementById('modalIdBadge').textContent = `Kayıt #${r.id}`;
+      document.getElementById('modalTabakaBadge').textContent = isEn
+        ? `Generation ${r.t}`
+        : `${TABAKA_META[r.t].name} • ${TABAKA_META[r.t].desc}`;
+      document.getElementById('modalIdBadge').textContent = isEn ? `Record #${r.id}` : `Kayıt #${r.id}`;
       document.getElementById('modalTitle').textContent = r.n;
       document.getElementById('modalArabic').textContent = r.a || '';
-      document.getElementById('modalBirth').textContent = r.b || 'Belirtilmemiş';
-      document.getElementById('modalDeath').textContent = r.d || 'Belirtilmemiş';
-      document.getElementById('modalNisbet').textContent = r.c || 'Belirtilmemiş';
+      document.getElementById('modalBirth').textContent = r.b || unspec;
+      document.getElementById('modalDeath').textContent = r.d || unspec;
+      document.getElementById('modalNisbet').textContent = r.c || unspec;
       const rivEl = document.getElementById('modalTotalRivayet');
       if (r.t === 1 && r.tr > 0 && r.ahmed !== undefined) {
-        rivEl.innerHTML = `${r.tr.toLocaleString('tr-TR')} <span class="text-[11px] font-normal text-slate-500">(Bakî) · ${r.ahmed.toLocaleString('tr-TR')} (Ahmed)</span>`;
-        rivEl.title = `Hadis Rivayet Coğrafyası (2. Baskı) — Bakî b. Mahled: ${r.tr.toLocaleString('tr-TR')}, Ahmed b. Hanbel: ${r.ahmed.toLocaleString('tr-TR')}, Kütüb-i Sitte (tekrarsız): ${r.ks.toLocaleString('tr-TR')}`;
+        rivEl.innerHTML = `${r.tr.toLocaleString(locale)} <span class="text-[11px] font-normal text-slate-500">(${isEn ? 'Baqī' : 'Bakî'}) · ${r.ahmed.toLocaleString(locale)} (${isEn ? 'Aḥmad' : 'Ahmed'})</span>`;
+        rivEl.title = isEn
+          ? `Hadis Rivayet Coğrafyası (2nd ed.) — Baqī b. Makhlad: ${r.tr.toLocaleString(locale)}, Aḥmad b. Ḥanbal: ${r.ahmed.toLocaleString(locale)}, Kutub al-Sitta (unique): ${r.ks.toLocaleString(locale)}`
+          : `Hadis Rivayet Coğrafyası (2. Baskı) — Bakî b. Mahled: ${r.tr.toLocaleString(locale)}, Ahmed b. Hanbel: ${r.ahmed.toLocaleString(locale)}, Kütüb-i Sitte (tekrarsız): ${r.ks.toLocaleString(locale)}`;
       } else {
-        rivEl.textContent = r.tr > 0 ? r.tr.toLocaleString('tr-TR') : 'Kayıt yok';
+        rivEl.textContent = r.tr > 0 ? r.tr.toLocaleString(locale) : (isEn ? 'No record' : 'Kayıt yok');
         rivEl.title = '';
       }
 
       // Gidilen Beldeler
       const visitedWrap = document.getElementById('modalVisitedPills');
       if (r.v.length === 0) {
-        visitedWrap.innerHTML = '<span class="text-xs text-slate-400">Kayıtlı belde bulunmuyor.</span>';
+        visitedWrap.innerHTML = `<span class="text-xs text-slate-400">${isEn ? 'No recorded cities.' : 'Kayıtlı belde bulunmuyor.'}</span>`;
       } else {
         visitedWrap.innerHTML = r.v.map(city => `
           <button type="button" data-filter-visited="${escapeHtml(city)}" class="px-2.5 py-1 rounded-lg bg-parchmentDark hover:bg-antiqueGold hover:text-white text-xs font-medium text-deepTeal transition">
@@ -1145,9 +1158,11 @@
 
       // Hocaları Tablosu
       const teachersWrap = document.getElementById('modalTeachersWrap');
-      document.getElementById('modalTeachersCount').textContent = r.t === 1 ? '—' : `${r.tc.length} hoca kaydı`;
+      document.getElementById('modalTeachersCount').textContent = r.t === 1
+        ? '—'
+        : (isEn ? `${r.tc.length} teacher records` : `${r.tc.length} hoca kaydı`);
       if (r.tc.length === 0) {
-        teachersWrap.innerHTML = '<div class="p-4 text-xs text-slate-500 text-center bg-parchment/40">Bu râvi için hoca-rivayet tablosu kaydı bulunmamaktadır (ör. Sahâbe kuşağı).</div>';
+        teachersWrap.innerHTML = `<div class="p-4 text-xs text-slate-500 text-center bg-parchment/40">${isEn ? 'No teacher–narration table recorded for this narrator (e.g. Companion generation).' : 'Bu râvi için hoca-rivayet tablosu kaydı bulunmamaktadır (ör. Sahâbe kuşağı).'}</div>`;
       } else {
         const maxR = Math.max(1, ...r.tc.map(t => t.r));
         teachersWrap.innerHTML = `
@@ -1155,9 +1170,9 @@
             <thead>
               <tr class="bg-parchmentDark/60 text-slate-600 border-b border-stone-200">
                 <th class="py-2 px-3">#</th>
-                <th class="py-2 px-3">Hoca Adı</th>
-                <th class="py-2 px-3">Nisbet Şehri</th>
-                <th class="py-2 px-3 text-right">Rivayet</th>
+                <th class="py-2 px-3">${isEn ? 'Teacher Name' : 'Hoca Adı'}</th>
+                <th class="py-2 px-3">${isEn ? 'Origin City' : 'Nisbet Şehri'}</th>
+                <th class="py-2 px-3 text-right">${isEn ? 'Narrations' : 'Rivayet'}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-stone-100">
@@ -1203,9 +1218,9 @@
         studentsSec.classList.remove('hidden');
         studentsPills.innerHTML = students.slice(0, 24).map(st => `
           <button type="button" data-jump-id="${st.id}" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-deepTeal hover:text-white text-xs font-medium text-teal-900 border border-teal-200/70 transition">
-            ${escapeHtml(st.n)} <span class="opacity-65">(${st.t}.T)</span>
+            ${escapeHtml(st.n)} <span class="opacity-65">(${isEn ? `G${st.t}` : `${st.t}.T`})</span>
           </button>
-        `).join('') + (students.length > 24 ? `<span class="text-xs text-slate-500 self-center ml-1">+${students.length - 24} talebe daha</span>` : '');
+        `).join('') + (students.length > 24 ? `<span class="text-xs text-slate-500 self-center ml-1">+${students.length - 24} ${isEn ? 'more students' : 'talebe daha'}</span>` : '');
       } else {
         studentsSec.classList.add('hidden');
       }
@@ -2120,12 +2135,254 @@
       document.body.removeChild(ta);
     }
 
+
+    // ==================== ÇOK DİLLİ ARAYÜZ (TR / EN) ====================
+    let currentLang = 'tr';
+    const I18N = {
+      tr: {
+        pageTitle: "Hadis Râvileri Coğrafyası Veri Tabanı — OMÜ PYO.ILH.1908.22.004",
+        brandTitle: "Hadis Râvileri Coğrafyası",
+        navDatabase: "Veri Tabanı",
+        navDatabaseMobile: "Veri Tabanı (702 Râvi)",
+        navMap: "Coğrafi Atlas",
+        navAnalytics: "Analiz & Grafikler",
+        navAbout: "Proje & Bulgular",
+        heroUni: "T.C. Ondokuz Mayıs Üniversitesi",
+        heroProjectNo: "Proje No: PYO.ILH.1908.22.004",
+        heroTitle: "Hadis Râvileri Coğrafyası Veri Tabanı",
+        heroDesc: "Zehebî'nin <em class='text-amber-200 not-italic font-medium'>Tezkiretü'l-huffâz</em> eserindeki ilk 10 tabakada yer alan 702 hadis hâfızının yaşadıkları şehirler, <em class='text-amber-200/90'>er-rihle</em> yolculukları ve bölgelerarası hoca-talebe rivayet ağı.",
+        kpiRavilerLabel: "İncelenen Râvi",
+        kpiRavilerSub: "1–10. Tabaka",
+        kpiCitiesLabel: "Belde / Şehir",
+        kpiCitiesSub: "Endülüs–Mâverâünnehir",
+        kpiEdgesLabel: "Hoca-Talebe Bağı",
+        kpiEdgesSub: "İlk 10 Hoca Kaydı",
+        kpiNarrationsLabel: "Rivayet Toplamı",
+        kpiNarrationsSub: "Cevâmiu'l-kelim Verisi",
+        searchPlaceholder: "Râvi adı, Arapça isim, şehir veya hoca ara (örn. Buhârî, Medine, Şu'be)...",
+        nisbetAll: "Nisbet: Tümü",
+        visitedAll: "Gittiği Belde: Tümü",
+        sortId: "Sırala: Tezkire Tabaka Sırası",
+        sortRivayet: "Sırala: En Çok Rivayet Kaydı",
+        sortCities: "Sırala: En Çok Belde Ziyareti",
+        sortName: "Sırala: Alfabetik (A–Z)",
+        btnReset: "Sıfırla",
+        btnCsv: "CSV İndir",
+        thName: "Meşhur İsmi / Arapça",
+        thTabaka: "Tabaka",
+        thDates: "Doğum / Vefat",
+        thNisbet: "Nisbet Şehri",
+        thVisited: "Gittiği ve Yaşadığı Beldeler",
+        thRivayet: 'Rivayet <span class="text-[10px] font-normal lowercase tracking-normal">(tekrarlarıyla)</span> / Hoca',
+        thDetail: "Detay",
+        emptyTitle: "Seçilen kriterlere uygun râvi bulunamadı.",
+        emptyDesc: "Arama terimini değiştirmeyi veya filtreleri sıfırlamayı deneyebilirsiniz.",
+        btnPrev: "Önceki",
+        btnNext: "Sonraki",
+        mapMetricLabel: "Gösterge:",
+        mapMetricNisbet: "Nisbet Edilen Râvi",
+        mapMetricVisited: "Ziyaret / Rihle Yoğunluğu",
+        mapTabakaLabel: "Tabaka:",
+        mapShowRoutes: "Rivayet Ağını Göster",
+        mapHeading: "İslam Coğrafyası Hadis Rivayet ve Rihle Atlası",
+        mapLegendHint: "Daire boyutu seçili tabakadaki yoğunluğu gösterir",
+        cityNisbetLabel: "Nisbet Edilen Râvi",
+        cityVisitedLabel: "Ziyaret / Rihle",
+        cityConnsHeading: "En Yoğun Bağlantılı İlim Merkezleri",
+        cityNarratorsHeading: "Öne Çıkan Râviler",
+        btnFilterMapCity: "Bu Şehrin Râvilerini Veri Tabanında Gör",
+        chartTabakaTitle: "Tabakalara Göre Râvi Dağılımı (1–10. Tabaka)",
+        chartTabakaSub: "8. tabaka 128 hâfızla en yoğun dönemdir; 10. tabaka Nesâî'ye kadar (58 râvi) incelenmiştir.",
+        chartRegionTitle: "Bölgelerin Tabakalara Göre Tarihsel Kayması",
+        chartRegionSub: "Ağırlık merkezinin Hicaz'dan (1. Tabaka) Irak'a (4–8. Tabaka) ve Horasan/Mâverâünnehir'e (8–10. Tabaka) geçişi.",
+        chartNisbetTitle: "En Çok Râvi Nisbet Edilen İlk 12 Şehir",
+        chartNisbetSub: "Râvilerin asli nisbet şehirlerine göre dağılımı (Excel veri tabanı).",
+        chartVisitedTitle: "En Çok Ziyaret Edilen İlk 12 İlim Merkezi",
+        chartVisitedSub: "er-Rihle fî talebi'l-hadîs yolculuklarında en sık uğranan şehirler.",
+        topTeachersTitle: "En Çok Rivayet Alınan İlk 10 Hoca",
+        topTeachersSub: "702 râvinin ilk 10 hoca listesinde en sık yer alan âlimler (tıklayarak inceleyin).",
+        topTravelersTitle: "En Geniş Rihle Ağına Sahip İlk 10 Râvi",
+        topTravelersSub: "En fazla farklı belde ve şehirde bulunmuş hadis hâfızları.",
+        aboutSummaryTitle: "Proje Özeti & Kapsamı",
+        aboutMetaTitle: "Proje Künyesi & Onay Bilgileri",
+        aboutMethodTitle: "Gereç, Yöntem ve Temel Metodolojik Tespitler",
+        aboutFindingsTitle: "Tabakalara Göre Tarihsel ve Coğrafi Bulgular",
+        aboutBibTitle: "Kaynakça",
+        footerLicense: '<span>© 2023–2026 • Bu çalışma </span><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="text-amber-200 underline hover:text-white font-medium">CC BY-NC 4.0</a><span> lisansı ile sunulmaktadır (kaynak göstermek şartıyla ticari olmayan kullanıma açıktır).</span>',
+        footerGemini: 'Web arayüzü ve veri görselleştirme <span class="text-slate-200 font-medium">Google Gemini</span> desteğiyle geliştirilmiştir.',
+        modalBirthLabel: "Doğum Tarihi",
+        modalDeathLabel: "Vefat Tarihi",
+        modalNisbetLabel: "Nisbet Edildiği Şehir",
+        modalRivayetLabel: "Toplam Rivayet Kaydı",
+        modalVisitedTitle: "Gittiği ve Yaşadığı Beldeler (er-Rihle)",
+        modalTeachersTitle: "Hocaları, Nisbet Şehirleri ve Rivayet Sayıları",
+        modalStudentsTitle: "Bu Râviden Rivayet Alan Hâfızlar (1–10. Tabaka Veri Tabanında)",
+        modalCopyBtn: "Künye Kopyala",
+        modalCloseBtn: "Kapat"
+      },
+      en: {
+        pageTitle: "Geography of Hadith Narrators Database — OMU PYO.ILH.1908.22.004",
+        brandTitle: "Geography of Hadith Narrators",
+        navDatabase: "Database",
+        navDatabaseMobile: "Database (702 Narrators)",
+        navMap: "Geographical Atlas",
+        navAnalytics: "Analytics & Charts",
+        navAbout: "Project & Findings",
+        heroUni: "Ondokuz Mayıs University, Türkiye",
+        heroProjectNo: "Project No: PYO.ILH.1908.22.004",
+        heroTitle: "Geography of Hadith Narrators Database",
+        heroDesc: "Cities of residence, <em class='text-amber-200/90'>al-riḥla</em> scholarly travels, and inter-regional teacher–student transmission networks of 702 hadith masters across the first 10 generations of al-Dhahabī's <em class='text-amber-200 not-italic font-medium'>Tadhkirat al-Ḥuffāẓ</em>.",
+        kpiRavilerLabel: "Narrators Indexed",
+        kpiRavilerSub: "Generations 1–10",
+        kpiCitiesLabel: "Cities / Regions",
+        kpiCitiesSub: "Al-Andalus to Transoxiana",
+        kpiEdgesLabel: "Transmission Links",
+        kpiEdgesSub: "Top 10 Teachers Each",
+        kpiNarrationsLabel: "Total Narrations",
+        kpiNarrationsSub: "Jawāmiʿ al-Kalim & Sahāba",
+        searchPlaceholder: "Search narrator, Arabic name, city, or teacher (e.g. Buhârî, Medine)...",
+        nisbetAll: "Origin City: All",
+        visitedAll: "Visited City: All",
+        sortId: "Sort: Tabaqāt Order",
+        sortRivayet: "Sort: Most Narrations",
+        sortCities: "Sort: Most Cities Visited",
+        sortName: "Sort: Alphabetical (A–Z)",
+        btnReset: "Reset",
+        btnCsv: "Export CSV",
+        thName: "Famous Name / Arabic",
+        thTabaka: "Generation",
+        thDates: "Birth / Death",
+        thNisbet: "Origin City",
+        thVisited: "Visited & Resided Cities",
+        thRivayet: 'Narrations <span class="text-[10px] font-normal lowercase tracking-normal">(incl. repeats)</span> / Teachers',
+        thDetail: "Details",
+        emptyTitle: "No narrators matched the selected criteria.",
+        emptyDesc: "Try adjusting your search query or resetting the active filters.",
+        btnPrev: "Previous",
+        btnNext: "Next",
+        mapMetricLabel: "Metric:",
+        mapMetricNisbet: "Narrators by Origin",
+        mapMetricVisited: "Travel / Riḥla Density",
+        mapTabakaLabel: "Generation:",
+        mapShowRoutes: "Show Transmission Network",
+        mapHeading: "Hadith Transmission & Riḥla Atlas of the Islamic World",
+        mapLegendHint: "Circle size reflects density in the selected generation",
+        cityNisbetLabel: "Origin Narrators",
+        cityVisitedLabel: "Visits / Riḥla",
+        cityConnsHeading: "Most Connected Scholarly Centers",
+        cityNarratorsHeading: "Notable Narrators",
+        btnFilterMapCity: "View This City's Narrators in Database",
+        chartTabakaTitle: "Narrator Distribution by Generation (1–10)",
+        chartTabakaSub: "Generation 8 is the largest with 128 masters; Generation 10 covers 58 narrators up to al-Nasāʾī.",
+        chartRegionTitle: "Historical Shift Across Regions by Generation",
+        chartRegionSub: "Shift of scholarly center of gravity from Hijaz (Gen. 1) to Iraq (Gen. 4–8) and Khorasan/Transoxiana (Gen. 8–10).",
+        chartNisbetTitle: "Top 12 Cities by Narrator Origin (Nisba)",
+        chartNisbetSub: "Distribution of narrators according to their primary city of attribution.",
+        chartVisitedTitle: "Top 12 Most Visited Centers of Learning",
+        chartVisitedSub: "Cities most frequently visited during al-riḥla fī ṭalab al-ḥadīth journeys.",
+        topTeachersTitle: "Top 10 Most Frequently Cited Teachers",
+        topTeachersSub: "Scholars appearing most often in the top-10 teacher lists of the 702 narrators (click to inspect).",
+        topTravelersTitle: "Top 10 Narrators with the Widest Riḥla Network",
+        topTravelersSub: "Hadith masters recorded across the greatest number of distinct cities and regions.",
+        aboutSummaryTitle: "Project Summary & Scope",
+        aboutMetaTitle: "Project Metadata & Approval",
+        aboutMethodTitle: "Materials, Methodology & Key Findings",
+        aboutFindingsTitle: "Historical & Geographical Findings by Generation",
+        aboutBibTitle: "Bibliography",
+        footerLicense: '<span>© 2023–2026 • Licensed under </span><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="text-amber-200 underline hover:text-white font-medium">CC BY-NC 4.0</a><span> (open for non-commercial academic use with attribution).</span>',
+        footerGemini: 'Web interface and data visualizations developed with <span class="text-slate-200 font-medium">Google Gemini</span>.',
+        modalBirthLabel: "Birth Date",
+        modalDeathLabel: "Death Date",
+        modalNisbetLabel: "Origin City (Nisba)",
+        modalRivayetLabel: "Total Narrations",
+        modalVisitedTitle: "Visited & Resided Cities (al-Riḥla)",
+        modalTeachersTitle: "Teachers, Origin Cities & Narration Counts",
+        modalStudentsTitle: "Narrators Who Transmitted From This Scholar (Generations 1–10)",
+        modalCopyBtn: "Copy Citation",
+        modalCloseBtn: "Close"
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'tr';
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+      });
+
+      // Dil seçici düğme vurgusu
+      document.querySelectorAll('.site-lang-btn').forEach(btn => {
+        const act = btn.dataset.siteLang === currentLang;
+        btn.classList.toggle('bg-antiqueGold', act);
+        btn.classList.toggle('text-white', act);
+        btn.classList.toggle('text-slate-200', !act);
+      });
+
+      // Tabaka hızlı filtre düğmeleri metinlerini güncelle
+      document.querySelectorAll('.tabaka-pill').forEach(btn => {
+        const t = btn.dataset.tabaka;
+        if (t === 'all') {
+          btn.innerHTML = currentLang === 'en'
+            ? 'All <span class="text-[11px] opacity-75 font-normal">(702)</span>'
+            : 'Tümü <span class="text-[11px] opacity-75 font-normal">(702)</span>';
+        } else {
+          const cnt = TABAKA_META[t] ? TABAKA_META[t].count : '';
+          btn.innerHTML = currentLang === 'en'
+            ? `Gen. ${t} <span class="text-[11px] opacity-70 font-normal">(${cnt})</span>`
+            : `${t}. Tabaka <span class="text-[11px] opacity-70 font-normal">(${cnt})</span>`;
+        }
+      });
+
+      // Özet dil geçişini senkronize et
+      state.abstractLang = currentLang;
+      const absTr = document.getElementById('abstractTr');
+      const absEn = document.getElementById('abstractEn');
+      if (absTr && absEn) {
+        absTr.classList.toggle('hidden', currentLang !== 'tr');
+        absEn.classList.toggle('hidden', currentLang !== 'en');
+      }
+      document.querySelectorAll('.abstract-lang-btn').forEach(b => {
+        const act = b.dataset.lang === currentLang;
+        b.classList.toggle('bg-white', act);
+        b.classList.toggle('text-deepTeal', act);
+        b.classList.toggle('shadow-sm', act);
+        b.classList.toggle('text-slate-600', !act);
+      });
+
+      // Harita oynat düğmesi
+      const playLbl = document.getElementById('playTimelineLabel');
+      if (playLbl) {
+        playLbl.textContent = state.timelineTimer
+          ? (currentLang === 'en' ? 'Stop' : 'Durdur')
+          : (currentLang === 'en' ? 'Play Generations' : 'Tabakaları Oynat');
+      }
+
+      renderDatabase();
+      if (mapInitialized) renderMapOverlay();
+      if (state.selectedNarratorId) openNarratorModal(state.selectedNarratorId);
+    }
+
     // Başlat
     document.addEventListener('DOMContentLoaded', () => {
       populateFilterControls();
       renderTabakaFindings();
       bindEvents();
       renderDatabase();
+      document.querySelectorAll('.site-lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.siteLang));
+      });
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
       }
