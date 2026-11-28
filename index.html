@@ -241,28 +241,28 @@
         </div>
 
         <!-- Hızlı Tabaka Filtre Çubuğu -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-stone-100">
-          <div id="tabakaPills" class="flex flex-wrap items-center gap-1" role="group" aria-label="Tabaka Filtresi"></div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="resetFiltersBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-stone-100 hover:bg-stone-200 rounded-lg transition flex items-center gap-1.5">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-              <span>Sıfırla</span>
-            </button>
-            <button id="exportCsvBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-white bg-emeraldInk hover:bg-deepTeal rounded-lg transition flex items-center gap-1.5">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>CSV İndir</span>
-            </button>
-          </div>
+        <div class="pt-3 border-t border-stone-100">
+          <div id="tabakaPills" class="flex flex-wrap xl:flex-nowrap items-center justify-between gap-1 -mx-1" role="group" aria-label="Tabaka Filtresi"></div>
         </div>
       </div>
 
       <!-- Sonuç Özeti -->
-      <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600 px-1">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600 px-1">
         <div>
           Toplam <strong id="resultCount" class="text-slate-900">702</strong> râvi listeleniyor
           <span id="activeFilterSummary" class="text-xs text-antiqueGold font-medium ml-1"></span>
         </div>
-        <div id="pageInfoTop" class="text-xs text-slate-500">Sayfa 1 / 30</div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="pageInfoTop" class="text-xs text-slate-500 mr-1">Sayfa 1 / 30</div>
+          <button id="resetFiltersBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-stone-200 hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5 shadow-2xs">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Sıfırla</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-white bg-emeraldInk hover:bg-deepTeal rounded-lg transition flex items-center gap-1.5 shadow-2xs">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>CSV İndir</span>
+          </button>
+        </div>
       </div>
 
       <!-- Râvi Tablosu -->
@@ -960,16 +960,16 @@
       const allBtn = document.createElement('button');
       allBtn.type = 'button';
       allBtn.dataset.tabaka = 'all';
-      allBtn.className = 'tabaka-pill px-2 py-1 rounded-lg text-[11px] font-semibold transition whitespace-nowrap bg-deepTeal text-white';
-      allBtn.textContent = 'Tümü (702)';
+      allBtn.className = 'tabaka-pill flex-auto text-center px-1.5 py-1.5 rounded-xl text-xs font-semibold transition whitespace-nowrap border border-deepTeal bg-deepTeal text-white shadow-2xs';
+      allBtn.innerHTML = 'Tümü <span class="text-[11px] opacity-75 font-normal">(702)</span>';
       pillsWrap.appendChild(allBtn);
 
       for (let t = 1; t <= 10; t++) {
         const b = document.createElement('button');
         b.type = 'button';
         b.dataset.tabaka = String(t);
-        b.className = 'tabaka-pill px-2 py-1 rounded-lg text-[11px] font-semibold transition whitespace-nowrap bg-parchmentDark/80 text-slate-700 hover:bg-stone-200';
-        b.textContent = `${t}. Tabaka (${TABAKA_META[t].count})`;
+        b.className = 'tabaka-pill flex-auto text-center px-1.5 py-1.5 rounded-xl text-xs font-semibold transition whitespace-nowrap border border-stone-200/80 bg-parchmentDark/70 text-slate-700 hover:bg-stone-200/80 hover:border-stone-300';
+        b.innerHTML = `${t}. Tabaka <span class="text-[11px] opacity-70 font-normal">(${TABAKA_META[t].count})</span>`;
         pillsWrap.appendChild(b);
       }
 
@@ -1031,8 +1031,11 @@
       document.querySelectorAll('.tabaka-pill').forEach(btn => {
         const active = btn.dataset.tabaka === String(state.tabaka);
         btn.classList.toggle('bg-deepTeal', active);
+        btn.classList.toggle('border-deepTeal', active);
         btn.classList.toggle('text-white', active);
-        btn.classList.toggle('bg-parchmentDark/80', !active);
+        btn.classList.toggle('shadow-2xs', active);
+        btn.classList.toggle('bg-parchmentDark/70', !active);
+        btn.classList.toggle('border-stone-200/80', !active);
         btn.classList.toggle('text-slate-700', !active);
       });
 
