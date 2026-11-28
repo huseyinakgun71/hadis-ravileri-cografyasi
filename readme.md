@@ -100,3 +100,14 @@ Bu proje harici sunucu veya derleme adımı gerektirmez:
 ## Atıf (Citation)
 
 > Akgün, H., Elçi, R., & Demirtürk, M. F. *Hadis Râvileri Coğrafyası Veri Tabanı (Tezkiretü'l-huffâz 1–10. Tabaka)*. T.C. Ondokuz Mayıs Üniversitesi Bilimsel Araştırma Projeleri Koordinasyon Birimi, Proje No: PYO.ILH.1908.22.004, Samsun.
+
+---
+
+## Lisans ve Kullanım Koşulları
+
+© 2023–2026 Prof. Dr. Hüseyin Akgün, Arş. Gör. Reha Elçi, Muhammet Fatih Demirtürk (T.C. Ondokuz Mayıs Üniversitesi BAP Projesi `PYO.ILH.1908.22.004`).
+
+Bu çalışma ve veri tabanı **[Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/)** lisansı altında sunulmaktadır:
+
+* **Serbest:** Verileri ve arayüzü **kaynak göstermek** şartıyla akademik, eğitim amaçlı ve ticari olmayan çalışmalarda paylaşabilir, inceleyebilir ve atıf yapabilirsiniz.
+* **Kısıtlı:** Proje sahiplerinin ayrıca yazılı izni olmaksızın ticari amaçla kullanılamaz, satılamaz veya ticari platformlara aktarılamaz. *(Proje raporunda belirtilen `hadisveritabani.info` entegrasyonu özel anlaşma kapsamındadır.)*
