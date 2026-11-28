@@ -14,7 +14,7 @@ Bu çalışma kapsamında klasik biyografi eserleri, tarih kitapları, *el-Mekte
 
 ### Abstract
 
-For the science of hadith, it is important to know the cities and settlements where the narrators lived and travelled. Determining these locations provides insight into the geography where hadiths circulated, as well as narration differences and cultural or social influences. This project extracts and structures geographical, biographical, and teacher–student transmission data for 702 hadith narrators across the first 10 generations (*tabaqât*, up to al-Nasâ'î) of al-Dhahabî's *Tazkirat al-Huffâz* into an accessible web database for researchers and students.
+For the science of hadith, it is important to know the cities and settlements where the narrators lived and travelled. Determining these locations provides insight into the geography where hadiths circulated, as well as narration differences and cultural or social influences. This project extracts and structures geographical, biographical, and teacher–student transmission data for 702 hadith narrators across the first 10 generations (*tabaqât*, up to al-Nasâ'î) of al-Dhahabî's *Tazkirat al-Huffâz* into an accessible web database for researchers and students. Teacher–student transmission records are scoped to at most the top 10 most-transmitted teachers per narrator, and initially incomplete teacher counts were subsequently completed after the project and integrated into the database.
 
 ## Veri Seti Özeti
 
@@ -23,8 +23,8 @@ For the science of hadith, it is important to know the cities and settlements wh
 | **Kapsam** | *Tezkiretü'l-huffâz* 1–10. Tabaka (Nesâî'ye kadar) | 
 | **İşlenen Râvi Sayısı** | 702 râvi | 
 | **Farklı Belde / Şehir** | 168 yerleşim ve bölge | 
-| **Hoca–Talebe Bağlantısı** | 4.655 kayıt (râvi başına en fazla ilk 10 hoca) | 
-| **Toplam Rivayet Kaydı** | 299.965 (2–10. tabakalar: 278.472 *Cevâmiu'l-kelim*; 1. tabaka Sahâbe: 21.493 Bakî b. Mahled / *Hadis Rivayet Coğrafyası*) | 
+| **Hoca–Talebe Bağlantısı** | 6.922 kayıt (râvi başına en fazla ilk 10 hoca; proje sonrası tamamlanmış güncel veri) | 
+| **Toplam Rivayet Kaydı** | 333.678 (2–10. tabakalar: 312.185 *Cevâmiu'l-kelim*; 1. tabaka Sahâbe: 21.493 Bakî b. Mahled / *Hadis Rivayet Coğrafyası*) | 
 
 ### Tabakalara Göre Râvi Dağılımı
 
@@ -43,8 +43,9 @@ For the science of hadith, it is important to know the cities and settlements wh
 
 ### Metodoloji Notu: İlk 10 Hoca Sınırı ve Sahâbe Verileri
 
-* **Neden En Fazla 10 Hoca?** Râvilerin bütün hocalarını tek tek işlemek yerine *Cevâmiu'l-kelim* verilerine göre en çok rivayet aldıkları **ilk 10 hoca** esas alınmıştır. Bu sınırlandırma, modüler Excel ve veri tabanı yapısını koruyarak her râvinin ana rivayet omurgasını ve bölgelerarası bilgi akış yönünü standart ve karşılaştırılabilir biçimde ortaya koymak amacıyla uygulanmıştır.
-* **Sahâbe Kuşağı (1. Tabaka):** Sahâbîler için hoca–talebe sütunu `—` ile gösterilmiş, tekrarlarıyla toplam rivayet sayıları ise Hüseyin Akgün'ün *Hadis Rivayet Coğrafyası* (2. Baskı, EK-1) çalışmasındaki Bakî b. Mahled ve Ahmed b. Hanbel verilerinden aktarılmıştır.
+* **Neden En Fazla 10 Hoca?** Râvilerin bütün hocalarını tek tek işlemek yerine *Cevâmiu'l-kelim* verilerine göre en çok rivayet aldıkları **ilk 10 hoca** esas alınmıştır. Bu sınırlandırma, modüler Excel ve veri tabanı yapısını koruyarak her râvinin ana rivayet omurgasını ve bölgelerarası bilgi akış yönünü standart ve karşılaştırılabilir biçimde ortaya koymak amacıyla uygulanmıştır. Projenin ilk aşamasında eksik kalan râvi hoca sayıları **proje sonrasında tamamlanarak** güncel veri tabanına işlenmiştir (toplam bağlantı sayısı 4.655'ten 6.922'ye yükselmiştir).
+
+* **Sahâbe Kuşağı (1. Tabaka):** 23 sahâbînin tekrarlarıyla toplam rivayet sayıları Hüseyin Akgün'ün *Hadis Rivayet Coğrafyası* (2. Baskı, EK-1) çalışmasındaki Bakî b. Mahled ve Ahmed b. Hanbel verilerinden aktarılmış, sahâbenin birbirinden yaptığı rivayetlere dair hoca kayıtları da proje sonrası güncellemeyle tabloya eklenmiştir.
 
 ## Web Uygulaması Özellikleri
 
@@ -110,7 +111,7 @@ Bu proje harici sunucu veya derleme adımı gerektirmez:
 
 © 2023–2026 Prof. Dr. Hüseyin Akgün, Arş. Gör. Reha Elçi, Muhammet Fatih Demirtürk (T.C. Ondokuz Mayıs Üniversitesi BAP Projesi `PYO.ILH.1908.22.004`).
 
-Bu çalışma ve veri tabanı [**Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**](https://www.google.com/search?q=https%3A%2F%2Fcreativecommons.org%2Flicenses%2Fby-nc%2F4.0%2F) lisansı altında sunulmaktadır:
+Bu çalışma ve veri tabanı [**Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**](https://creativecommons.org/licenses/by-nc/4.0/) lisansı altında sunulmaktadır:
 
 * **Serbest:** Verileri ve arayüzü **kaynak göstermek** şartıyla akademik, eğitim amaçlı ve ticari olmayan çalışmalarda paylaşabilir, inceleyebilir ve atıf yapabilirsiniz.
 
