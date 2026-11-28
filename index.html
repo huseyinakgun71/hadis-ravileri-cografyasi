@@ -9,8 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
@@ -255,7 +253,7 @@
       <!-- Sonuç Özeti -->
       <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600 px-1">
         <div>
-          Toplam <strong id="resultCount" class="text-slate-900">702</strong> râvi listeleniyor
+          <span data-i18n="resPrefix">Toplam</span> <strong id="resultCount" class="text-slate-900">702</strong> <span data-i18n="resSuffix">râvi listeleniyor</span>
           <span id="activeFilterSummary" class="text-xs text-antiqueGold font-medium ml-1"></span>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
@@ -883,12 +881,6 @@
 
     let chartsInitialized = false;
     let mapInitialized = false;
-    let worldGeoData = null;
-    let mapZoomBehavior = null;
-    let mapSvgSel = null;
-    let mapRootGroup = null;
-    let mapProjection = null;
-
     // Toast Gösterici
     let toastTimeout = null;
     function showToast(msg) {
@@ -1455,7 +1447,7 @@
       showToast(`${rows.length} râvi CSV olarak indirildi.`);
     }
 
-    // ==================== COĞRAFİ ATLAS (D3 + TOPOJSON) ====================
+    // ==================== COĞRAFİ ATLAS (YERLEŞİK VEKTÖR HARİTA) ====================
     function computeMapStats(tabakaFilter) {
       const subset = tabakaFilter === 'all' ? DATA : DATA.filter(r => r.t === Number(tabakaFilter));
       const stats = {};
@@ -2427,6 +2419,8 @@
         thDetail: "Detay",
         emptyTitle: "Seçilen kriterlere uygun râvi bulunamadı.",
         emptyDesc: "Arama terimini değiştirmeyi veya filtreleri sıfırlamayı deneyebilirsiniz.",
+        resPrefix: "Toplam",
+        resSuffix: "râvi listeleniyor",
         btnPrev: "Önceki",
         btnNext: "Sonraki",
         mapMetricLabel: "Gösterge:",
@@ -2519,6 +2513,8 @@
         thDetail: "Details",
         emptyTitle: "No narrators matched the selected criteria.",
         emptyDesc: "Try adjusting your search query or resetting the active filters.",
+        resPrefix: "Showing",
+        resSuffix: "narrators",
         btnPrev: "Previous",
         btnNext: "Next",
         mapMetricLabel: "Metric:",
