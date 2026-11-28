@@ -357,17 +357,8 @@
               <button id="mapZoomResetBtn" type="button" class="p-1.5 rounded-lg bg-white border border-stone-200 hover:bg-stone-100 text-slate-700" aria-label="Haritayı Sıfırla"><i data-lucide="maximize-2" class="w-4 h-4"></i></button>
             </div>
           </div>
-          <div id="mapContainer" class="relative w-full h-[440px] sm:h-[500px] bg-[#E8EFEF] overflow-hidden">
-            <div id="mapLoading" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 text-sm gap-2">
-              <div class="w-6 h-6 border-2 border-antiqueGold border-t-transparent rounded-full animate-spin"></div>
-              <span>Coğrafi harita yükleniyor...</span>
-            </div>
-            <div id="mapError" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-slate-600">
-              <i data-lucide="map-pin-off" class="w-8 h-8 text-amber-600 mb-2"></i>
-              <p class="font-medium text-sm">Harita altlığı şu anda yüklenemedi.</p>
-              <p class="text-xs text-slate-500 mt-1">Sağdaki panelden şehirleri seçerek istatistikleri inceleyebilirsiniz.</p>
-            </div>
-            <svg id="geoMapSvg" class="w-full h-full block"></svg>
+          <div id="mapContainer" class="relative w-full h-[440px] sm:h-[500px] bg-[#DCE8EC] overflow-hidden select-none">
+            <svg id="geoMapSvg" class="w-full h-full block cursor-grab active:cursor-grabbing"></svg>
             <div id="mapTooltip" class="hidden pointer-events-none absolute z-20 bg-deepTeal/95 text-white text-xs rounded-lg px-3 py-2 shadow-lg border border-antiqueGold/40 max-w-[220px]"></div>
           </div>
           <div class="px-4 py-2.5 bg-parchment/60 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
@@ -792,7 +783,7 @@
       return str
         .toLocaleLowerCase('tr-TR')
         .replace(/[âàá]/g, 'a')
-        .replace(/[îìí]/g, 'i')
+        .replace(/[îìíı]/g, 'i')
         .replace(/[ûùú]/g, 'u')
         .replace(/[‘’'`]/g, '')
         .replace(/\s+/g, ' ')
@@ -858,6 +849,7 @@
       tabaka: 'all',
       nisbetCity: 'all',
       visitedCity: 'all',
+      mapCityFilter: null,
       sortBy: 'id',
       page: 1,
       pageSize: 24,
@@ -994,6 +986,11 @@
         if (state.tabaka !== 'all' && r.t !== Number(state.tabaka)) return false;
         if (nFilter && !r._nisbetNorm.includes(nFilter)) return false;
         if (vFilter && !r._visitedNorm.some(vc => vc.includes(vFilter))) return false;
+        if (state.mapCityFilter) {
+          const nCanon = mapToCanonicalCity(r.c);
+          const vMatch = r.v.some(vc => mapToCanonicalCity(vc) === state.mapCityFilter);
+          if (nCanon !== state.mapCityFilter && !vMatch) return false;
+        }
         if (q && !r._search.includes(q)) return false;
         return true;
       });
@@ -1023,6 +1020,7 @@
       if (state.tabaka !== 'all') parts.push(`${state.tabaka}. Tabaka`);
       if (state.nisbetCity !== 'all') parts.push(`Nisbet: ${state.nisbetCity}`);
       if (state.visitedCity !== 'all') parts.push(`Belde: ${state.visitedCity}`);
+      if (state.mapCityFilter) parts.push(`Atlas Şehri: ${state.mapCityFilter}`);
       if (state.search.trim()) parts.push(`Arama: "${state.search.trim()}"`);
       document.getElementById('activeFilterSummary').textContent = parts.length ? `• ${parts.join(' | ')}` : '';
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search.trim());
@@ -1300,119 +1298,251 @@
       return { stats, edges, totalSubset: subset.length };
     }
 
-    async function initMap() {
+    // Yerleşik Çevrimdışı Coğrafi Harita Altlığı (Endülüs - Kuzey Afrika - Hicaz - Şam - Anadolu - Irak - İran - Horasan - Mâverâünnehir)
+    const BUILTIN_LAND_POLYGONS = [
+      // İber Yarımadası & Batı/Güney Avrupa
+      [[-9.5,37],[-9.2,39],[-9,43],[-2,43.4],[3.2,42.4],[5,43.3],[7.5,43.8],[10,44.4],[12.5,42],[16,38],[18.5,40],[16,41.5],[13.5,45.6],[19.5,40.5],[22.5,36.5],[24,38.5],[26.2,40.8],[29,41.2],[28,43.5],[30.5,46.5],[36.5,47],[40,47.5],[45,48.5],[55,50],[78,50],[78,34],[75,26],[68,23.5],[66.5,25.2],[61.5,25.2],[57,25.8],[56.2,27.1],[52,27.8],[49.5,30],[48,30.1],[47.5,29],[50,26.5],[51.5,25.3],[54.5,24.4],[56.3,26.2],[59.8,22.5],[55,17],[45,12.8],[43.3,12.6],[42.5,16.5],[39.1,21.5],[37,25.5],[34.8,29.5],[34.4,31.3],[35.5,33.9],[36,36.2],[34.5,36.7],[30.7,36.8],[27,37],[26.2,39.5],[29,41],[35.5,42],[41.5,41.5],[40,43.5],[37,45],[33.5,44.5],[30.5,46.4],[28,43],[29,41.2],[26,40.8],[23,40.5],[20,39.5],[14,45.5],[10,44.5],[4,43.4],[0,39.5],[-5.5,36],[-9.5,37]],
+      // Kuzey Afrika, Mısır, Nil Havzası ve Doğu Afrika
+      [[-10,30],[-9.5,35.8],[-5.4,35.9],[-2,35.2],[3,36.8],[10.5,37.2],[11,33.5],[15,32.5],[20,32.5],[25,31.7],[30,31.3],[32.3,31.3],[34.3,31.3],[34.8,29.5],[33.8,27.8],[35.5,24],[37.5,20.5],[40,15.5],[43.2,12.5],[51,11.8],[48,8],[35,8],[15,8],[-10,8],[-10,30]],
+      // Sicilya
+      [[12.5,37.8],[15.6,38.2],[15.1,36.7],[12.5,37.8]],
+      // Kıbrıs
+      [[32.3,35.1],[34.6,35.7],[33.6,34.7],[32.3,35.1]],
+      // Girit
+      [[23.5,35.5],[26.3,35.3],[25.5,34.9],[23.5,35.2],[23.5,35.5]]
+    ];
+
+    const BUILTIN_INLAND_SEAS = [
+      // Hazar Denizi
+      [[49.5,37.2],[53.8,37.3],[53.2,40.5],[51.2,44.5],[53.5,46.8],[48.5,46.8],[47.5,43.5],[50,40.3],[48.8,38.5],[49.5,37.2]],
+      // Aral Gölü (Tarihi)
+      [[58.5,43.8],[61.3,44.2],[61.5,46.4],[59.2,46.5],[58.5,43.8]]
+    ];
+
+    const SEA_LABELS = [
+      { text: 'AKDENİZ', coords: [19.5, 34.8] },
+      { text: 'KARADENİZ', coords: [34.5, 43.3] },
+      { text: 'KIZILDENİZ', coords: [38.2, 20.5] },
+      { text: 'BASRA KÖRFEZİ', coords: [51.2, 26.8] },
+      { text: 'HAZAR DENİZİ', coords: [50.8, 41.8] }
+    ];
+
+    let mapTransform = { x: 0, y: 0, k: 1 };
+    let mapWidth = 760;
+    let mapHeight = 480;
+
+    function projectLonLat([lon, lat]) {
+      // Mercator projeksiyonu (merkez: 39°D, 31°K)
+      const rad = Math.PI / 180;
+      const scale = mapWidth * 0.92;
+      const centerLon = 39;
+      const centerLat = 31;
+      const mercY = (la) => Math.log(Math.tan(Math.PI / 4 + (la * rad) / 2));
+      const x = (lon - centerLon) * rad * scale + mapWidth / 2;
+      const y = (mercY(centerLat) - mercY(lat)) * scale + mapHeight / 2;
+      return [x, y];
+    }
+
+    function polyToSvgPath(ring) {
+      return ring.map((pt, i) => {
+        const [x, y] = projectLonLat(pt);
+        return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ') + ' Z';
+    }
+
+    function applyMapTransform() {
+      const root = document.querySelector('#geoMapSvg .map-root');
+      if (root) {
+        root.setAttribute('transform', `translate(${mapTransform.x.toFixed(1)},${mapTransform.y.toFixed(1)}) scale(${mapTransform.k.toFixed(3)})`);
+      }
+    }
+
+    function zoomMapBy(factor) {
+      const nextK = Math.max(0.65, Math.min(4.5, mapTransform.k * factor));
+      const cx = mapWidth / 2;
+      const cy = mapHeight / 2;
+      mapTransform.x = cx - ((cx - mapTransform.x) * nextK) / mapTransform.k;
+      mapTransform.y = cy - ((cy - mapTransform.y) * nextK) / mapTransform.k;
+      mapTransform.k = nextK;
+      applyMapTransform();
+    }
+
+    function resetMapZoom() {
+      mapTransform = { x: 0, y: 0, k: 1 };
+      applyMapTransform();
+    }
+
+    function initMap() {
       mapInitialized = true;
       const container = document.getElementById('mapContainer');
-      const loading = document.getElementById('mapLoading');
-      const errEl = document.getElementById('mapError');
-      const width = container.clientWidth || 760;
-      const height = container.clientHeight || 480;
+      const svg = document.getElementById('geoMapSvg');
+      mapWidth = container.clientWidth || 760;
+      mapHeight = container.clientHeight || 480;
+      mapTransform = { x: 0, y: 0, k: 1 };
 
-      mapSvgSel = d3.select('#geoMapSvg').attr('viewBox', `0 0 ${width} ${height}`);
-      mapSvgSel.selectAll('*').remove();
+      svg.setAttribute('viewBox', `0 0 ${mapWidth} ${mapHeight}`);
+      svg.innerHTML = '';
 
-      mapProjection = d3.geoMercator()
-        .center([39, 31])
-        .scale(width * 0.92)
-        .translate([width / 2, height / 2]);
+      const ns = 'http://www.w3.org/2000/svg';
+      const el = (tag, attrs = {}) => {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+        return node;
+      };
 
-      const geoPath = d3.geoPath().projection(mapProjection);
+      const root = el('g', { class: 'map-root' });
+      const gridLayer = el('g', { class: 'grid-layer' });
+      const landLayer = el('g', { class: 'land-layer' });
+      const routesLayer = el('g', { class: 'routes-layer' });
+      const citiesLayer = el('g', { class: 'cities-layer' });
 
-      mapRootGroup = mapSvgSel.append('g').attr('class', 'map-root');
-      mapRootGroup.append('g').attr('class', 'land-layer');
-      mapRootGroup.append('g').attr('class', 'routes-layer');
-      mapRootGroup.append('g').attr('class', 'cities-layer');
-
-      mapZoomBehavior = d3.zoom()
-        .scaleExtent([0.65, 5])
-        .on('zoom', (event) => {
-          mapRootGroup.attr('transform', event.transform);
-        });
-      mapSvgSel.call(mapZoomBehavior);
-
-      try {
-        const res = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
-        if (!res.ok) throw new Error('Atlas fetch failed');
-        const world = await res.json();
-        worldGeoData = topojson.feature(world, world.objects.countries);
-
-        mapRootGroup.select('.land-layer')
-          .selectAll('path')
-          .data(worldGeoData.features)
-          .join('path')
-          .attr('d', geoPath)
-          .attr('fill', '#F4EFE4')
-          .attr('stroke', '#C8BFA8')
-          .attr('stroke-width', 0.7);
-
-        loading.classList.add('hidden');
-        renderMapOverlay();
-      } catch (err) {
-        loading.classList.add('hidden');
-        errEl.classList.remove('hidden');
-        updateCityPanel(state.selectedMapCity, computeMapStats(state.mapTabaka).stats);
+      // Enlem / boylam kılavuz çizgileri
+      for (let lon = -10; lon <= 80; lon += 10) {
+        const p1 = projectLonLat([lon, 10]);
+        const p2 = projectLonLat([lon, 50]);
+        gridLayer.appendChild(el('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: '#C6D8DE', 'stroke-width': 0.6, 'stroke-dasharray': '2,4' }));
       }
+      for (let lat = 15; lat <= 45; lat += 10) {
+        const p1 = projectLonLat([-12, lat]);
+        const p2 = projectLonLat([80, lat]);
+        gridLayer.appendChild(el('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: '#C6D8DE', 'stroke-width': 0.6, 'stroke-dasharray': '2,4' }));
+      }
+
+      // Kara kütleleri
+      BUILTIN_LAND_POLYGONS.forEach(ring => {
+        landLayer.appendChild(el('path', {
+          d: polyToSvgPath(ring),
+          fill: '#F5F0E4',
+          stroke: '#C5BBA4',
+          'stroke-width': 1
+        }));
+      });
+
+      // İç denizler (Hazar, Aral)
+      BUILTIN_INLAND_SEAS.forEach(ring => {
+        landLayer.appendChild(el('path', {
+          d: polyToSvgPath(ring),
+          fill: '#DCE8EC',
+          stroke: '#B5C8CE',
+          'stroke-width': 0.9
+        }));
+      });
+
+      // Deniz isimleri
+      SEA_LABELS.forEach(item => {
+        const [x, y] = projectLonLat(item.coords);
+        const txt = el('text', {
+          x: x.toFixed(1),
+          y: y.toFixed(1),
+          'text-anchor': 'middle',
+          'font-size': '9',
+          'letter-spacing': '1.6',
+          'font-weight': '600',
+          fill: '#6E8E99',
+          opacity: '0.85'
+        });
+        txt.style.pointerEvents = 'none';
+        txt.textContent = item.text;
+        landLayer.appendChild(txt);
+      });
+
+      root.appendChild(gridLayer);
+      root.appendChild(landLayer);
+      root.appendChild(routesLayer);
+      root.appendChild(citiesLayer);
+      svg.appendChild(root);
+
+      // Sürükle-kaydır ve tekerlek ile yakınlaştırma
+      let dragging = false;
+      let startX = 0, startY = 0;
+      svg.onmousedown = (e) => {
+        if (e.target.closest('.city-node')) return;
+        dragging = true;
+        startX = e.clientX - mapTransform.x;
+        startY = e.clientY - mapTransform.y;
+      };
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        mapTransform.x = e.clientX - startX;
+        mapTransform.y = e.clientY - startY;
+        applyMapTransform();
+      });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      svg.onwheel = (e) => {
+        e.preventDefault();
+        zoomMapBy(e.deltaY < 0 ? 1.15 : 0.87);
+      };
+
+      renderMapOverlay();
     }
 
     function renderMapOverlay() {
       const { stats, edges } = computeMapStats(state.mapTabaka);
       updateCityPanel(state.selectedMapCity, stats);
-      if (!mapRootGroup || !mapProjection) return;
+
+      const svg = document.getElementById('geoMapSvg');
+      const routesLayer = svg ? svg.querySelector('.routes-layer') : null;
+      const citiesLayer = svg ? svg.querySelector('.cities-layer') : null;
+      if (!routesLayer || !citiesLayer) return;
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const el = (tag, attrs = {}) => {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+        return node;
+      };
 
       const metric = state.mapMetric;
       const maxVal = Math.max(1, ...Object.values(stats).map(s => s[metric]));
-      const radiusScale = d3.scaleSqrt().domain([0, maxVal]).range([4, 24]);
+      const radiusScale = (v) => 4 + Math.sqrt(Math.max(0, v) / maxVal) * 20;
 
       // Kavisli Rivayet/Rihle Bağlantıları
-      const routesLayer = mapRootGroup.select('.routes-layer');
-      routesLayer.selectAll('*').remove();
-
+      routesLayer.innerHTML = '';
       if (state.showRoutes) {
         const maxEdge = Math.max(1, ...edges.map(e => e.count));
         edges.forEach(e => {
-          const p1 = mapProjection(CITY_COORDS[e.source].coords);
-          const p2 = mapProjection(CITY_COORDS[e.target].coords);
-          if (!p1 || !p2) return;
+          const p1 = projectLonLat(CITY_COORDS[e.source].coords);
+          const p2 = projectLonLat(CITY_COORDS[e.target].coords);
           const dx = p2[0] - p1[0];
           const dy = p2[1] - p1[1];
           const dr = Math.sqrt(dx * dx + dy * dy) * 1.35;
           const isHighlighted = (e.source === state.selectedMapCity || e.target === state.selectedMapCity);
-          routesLayer.append('path')
-            .attr('class', 'route-arc')
-            .attr('d', `M${p1[0]},${p1[1]}A${dr},${dr} 0 0,1 ${p2[0]},${p2[1]}`)
-            .attr('stroke', isHighlighted ? '#B68D40' : '#0F242B')
-            .attr('stroke-width', Math.max(0.8, (e.count / maxEdge) * 3.2))
-            .attr('stroke-opacity', isHighlighted ? 0.85 : 0.2);
+          routesLayer.appendChild(el('path', {
+            class: 'route-arc',
+            d: `M${p1[0].toFixed(1)},${p1[1].toFixed(1)}A${dr.toFixed(1)},${dr.toFixed(1)} 0 0,1 ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`,
+            stroke: isHighlighted ? '#B68D40' : '#0F242B',
+            'stroke-width': Math.max(0.8, (e.count / maxEdge) * 3.2).toFixed(2),
+            'stroke-opacity': isHighlighted ? '0.85' : '0.2'
+          }));
         });
       }
 
       // Şehir Baloncukları
-      const citiesLayer = mapRootGroup.select('.cities-layer');
-      citiesLayer.selectAll('*').remove();
+      citiesLayer.innerHTML = '';
       const tooltip = document.getElementById('mapTooltip');
-      const containerRect = document.getElementById('mapContainer').getBoundingClientRect();
 
       const cityEntries = Object.entries(CITY_COORDS)
         .map(([name, meta]) => ({ name, ...meta, ...stats[name] }))
         .sort((a, b) => b[metric] - a[metric]);
 
-      const gCities = citiesLayer.selectAll('g.city-node')
-        .data(cityEntries)
-        .join('g')
-        .attr('class', 'city-node')
-        .attr('transform', d => {
-          const p = mapProjection(d.coords);
-          return `translate(${p[0]},${p[1]})`;
+      cityEntries.forEach(d => {
+        const [px, py] = projectLonLat(d.coords);
+        const r = d[metric] > 0 ? radiusScale(d[metric]) : 3.5;
+        const g = el('g', {
+          class: 'city-node',
+          transform: `translate(${px.toFixed(1)},${py.toFixed(1)})`
         });
 
-      gCities.append('circle')
-        .attr('class', 'city-bubble')
-        .attr('r', d => d[metric] > 0 ? radiusScale(d[metric]) : 3.5)
-        .attr('fill', d => REGION_COLORS[d.region] || '#0F766E')
-        .attr('fill-opacity', d => d[metric] > 0 ? 0.82 : 0.25)
-        .attr('stroke', d => d.name === state.selectedMapCity ? '#0F242B' : '#FFFFFF')
-        .attr('stroke-width', d => d.name === state.selectedMapCity ? 3 : 1.3)
-        .on('mouseenter', (event, d) => {
+        const circle = el('circle', {
+          class: 'city-bubble',
+          r: r.toFixed(1),
+          fill: REGION_COLORS[d.region] || '#0F766E',
+          'fill-opacity': d[metric] > 0 ? '0.84' : '0.28',
+          stroke: d.name === state.selectedMapCity ? '#0F242B' : '#FFFFFF',
+          'stroke-width': d.name === state.selectedMapCity ? '3' : '1.4'
+        });
+
+        circle.addEventListener('mouseenter', (event) => {
           const rect = document.getElementById('mapContainer').getBoundingClientRect();
           tooltip.innerHTML = `
             <div class="font-bold text-amber-200">${escapeHtml(d.name)}</div>
@@ -1422,31 +1552,39 @@
           tooltip.classList.remove('hidden');
           tooltip.style.left = `${Math.min(rect.width - 190, Math.max(8, event.clientX - rect.left + 12))}px`;
           tooltip.style.top = `${Math.max(8, event.clientY - rect.top - 12)}px`;
-        })
-        .on('mousemove', (event) => {
+        });
+        circle.addEventListener('mousemove', (event) => {
           const rect = document.getElementById('mapContainer').getBoundingClientRect();
           tooltip.style.left = `${Math.min(rect.width - 190, Math.max(8, event.clientX - rect.left + 12))}px`;
           tooltip.style.top = `${Math.max(8, event.clientY - rect.top - 12)}px`;
-        })
-        .on('mouseleave', () => tooltip.classList.add('hidden'))
-        .on('click', (_, d) => {
+        });
+        circle.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+        circle.addEventListener('click', () => {
           state.selectedMapCity = d.name;
           document.getElementById('cityQuickSelect').value = d.name;
           renderMapOverlay();
         });
 
-      gCities.filter(d => d[metric] > 0 || d.name === state.selectedMapCity)
-        .append('text')
-        .attr('y', d => -(d[metric] > 0 ? radiusScale(d[metric]) : 4) - 4)
-        .attr('text-anchor', 'middle')
-        .attr('font-size', '10px')
-        .attr('font-weight', d => d.name === state.selectedMapCity ? '700' : '600')
-        .attr('fill', '#0F242B')
-        .attr('paint-order', 'stroke')
-        .attr('stroke', '#FAF8F3')
-        .attr('stroke-width', 2.5)
-        .style('pointer-events', 'none')
-        .text(d => d.name);
+        g.appendChild(circle);
+
+        if (d[metric] > 0 || d.name === state.selectedMapCity) {
+          const label = el('text', {
+            y: (-(d[metric] > 0 ? r : 4) - 4).toFixed(1),
+            'text-anchor': 'middle',
+            'font-size': '10',
+            'font-weight': d.name === state.selectedMapCity ? '700' : '600',
+            fill: '#0F242B',
+            'paint-order': 'stroke',
+            stroke: '#FAF8F3',
+            'stroke-width': '2.5'
+          });
+          label.style.pointerEvents = 'none';
+          label.textContent = d.name;
+          g.appendChild(label);
+        }
+
+        citiesLayer.appendChild(g);
+      });
 
       const tLabel = state.mapTabaka === 'all' ? 'Tüm Tabakalar (1–10)' : `${state.mapTabaka}. Tabaka (${TABAKA_META[state.mapTabaka].desc})`;
       document.getElementById('mapSubtitle').textContent = `${tLabel} • ${metric === 'nisbet' ? 'Nisbet Edilen Râvi Sayısı' : 'Ziyaret / Rihle Yoğunluğu'}`;
@@ -1723,6 +1861,7 @@
         state.tabaka = 'all';
         state.nisbetCity = 'all';
         state.visitedCity = 'all';
+        state.mapCityFilter = null;
         state.page = 1;
         document.getElementById('searchInput').value = teacherName;
         document.getElementById('nisbetSelect').value = 'all';
@@ -1746,6 +1885,7 @@
 
       // Arama ve Filtreler
       document.getElementById('searchInput').addEventListener('input', e => {
+        state.mapCityFilter = null;
         state.search = e.target.value;
         state.page = 1;
         renderDatabase();
@@ -1783,6 +1923,7 @@
         state.tabaka = 'all';
         state.nisbetCity = 'all';
         state.visitedCity = 'all';
+        state.mapCityFilter = null;
         state.sortBy = 'id';
         state.page = 1;
         document.getElementById('searchInput').value = '';
@@ -1891,15 +2032,9 @@
         state.selectedMapCity = e.target.value;
         renderMapOverlay();
       });
-      document.getElementById('mapZoomInBtn').addEventListener('click', () => {
-        if (mapSvgSel && mapZoomBehavior) mapSvgSel.transition().duration(250).call(mapZoomBehavior.scaleBy, 1.35);
-      });
-      document.getElementById('mapZoomOutBtn').addEventListener('click', () => {
-        if (mapSvgSel && mapZoomBehavior) mapSvgSel.transition().duration(250).call(mapZoomBehavior.scaleBy, 0.75);
-      });
-      document.getElementById('mapZoomResetBtn').addEventListener('click', () => {
-        if (mapSvgSel && mapZoomBehavior) mapSvgSel.transition().duration(300).call(mapZoomBehavior.transform, d3.zoomIdentity);
-      });
+      document.getElementById('mapZoomInBtn').addEventListener('click', () => zoomMapBy(1.3));
+      document.getElementById('mapZoomOutBtn').addEventListener('click', () => zoomMapBy(0.77));
+      document.getElementById('mapZoomResetBtn').addEventListener('click', () => resetMapZoom());
       document.getElementById('cityConnectionsList').addEventListener('click', e => {
         const btn = e.target.closest('[data-select-map-city]');
         if (!btn) return;
@@ -1913,17 +2048,19 @@
       });
       document.getElementById('filterByMapCityBtn').addEventListener('click', () => {
         const city = state.selectedMapCity;
-        state.search = city;
+        state.search = '';
         state.tabaka = state.mapTabaka;
         state.nisbetCity = 'all';
         state.visitedCity = 'all';
+        state.mapCityFilter = city;
         state.page = 1;
-        document.getElementById('searchInput').value = city;
+        document.getElementById('searchInput').value = '';
         document.getElementById('nisbetSelect').value = 'all';
         document.getElementById('visitedSelect').value = 'all';
         switchTab('database');
         renderDatabase();
-        showToast(`${city} merkezli râviler listelendi.`);
+        const cnt = getFilteredData().length;
+        showToast(`${city} bağlantılı ${cnt} râvi listelendi.`);
       });
 
       // Analiz liderlik tıklamaları
@@ -1957,6 +2094,7 @@
         state.search = '';
         state.nisbetCity = 'all';
         state.visitedCity = 'all';
+        state.mapCityFilter = null;
         state.page = 1;
         document.getElementById('searchInput').value = '';
         document.getElementById('nisbetSelect').value = 'all';
