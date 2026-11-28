@@ -691,10 +691,23 @@
           </div>
         </div>
 
-        <!-- Gittiği ve Yaşadığı Beldeler -->
-        <div>
-          <h4 data-i18n="modalVisitedTitle" class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Gittiği ve Yaşadığı Beldeler (er-Rihle)</h4>
+        <!-- Gittiği ve Yaşadığı Beldeler + Mini Rihle Haritası -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 data-i18n="modalVisitedTitle" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Gittiği ve Yaşadığı Beldeler (er-Rihle)</h4>
+            <span id="modalMiniMapCount" class="text-[11px] text-slate-500"></span>
+          </div>
           <div id="modalVisitedPills" class="flex flex-wrap gap-1.5"></div>
+          <div id="modalMiniMapWrap" class="hidden rounded-xl border border-stone-200 overflow-hidden bg-[#DCE8EC]">
+            <svg id="modalMiniMapSvg" class="w-full h-48 sm:h-56 block"></svg>
+            <div class="px-3 py-1.5 bg-parchment/90 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-deepTeal ring-2 ring-antiqueGold inline-block"></span> <span data-i18n="miniMapOrigin">Nisbet Şehri</span></span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-antiqueGold inline-block"></span> <span data-i18n="miniMapVisited">Gidilen / Yaşanan Belde</span></span>
+              </div>
+              <span data-i18n="miniMapHint" class="text-[10px] text-slate-500">Şehre tıklayarak o beldenin râvilerini filtreleyebilirsiniz</span>
+            </div>
+          </div>
         </div>
 
         <!-- Hocaları ve Rivayet Ağı -->
@@ -1115,6 +1128,189 @@
       `).join('');
     }
 
+
+    // Râvi Detay Mini Rihle Haritası için Genişletilmiş Koordinat Sözlüğü
+    const EXTENDED_CITY_COORDS = {
+      "basra": [47.78, 30.52], "kufe": [44.35, 32.01], "bagdat": [44.42, 33.33], "bagdad": [44.42, 33.33],
+      "medine": [39.61, 24.47], "mekke": [39.83, 21.42], "misir": [31.25, 30.06], "fustat": [31.23, 30.00],
+      "sam": [36.29, 33.51], "dimask": [36.29, 33.51], "nisabur": [58.80, 36.21], "merv": [61.83, 37.59],
+      "rey": [51.42, 35.69], "irak": [44.40, 32.50], "humus": [36.72, 34.72], "vasit": [45.42, 32.75],
+      "horasan": [59.60, 36.30], "yemen": [44.21, 15.35], "sana": [44.21, 15.35], "belh": [66.90, 36.76],
+      "cezire": [40.50, 36.80], "hicaz": [39.70, 23.00], "herat": [62.20, 34.35], "misis": [35.62, 36.96],
+      "tarsus": [34.90, 36.92], "isfahan": [51.67, 32.65], "rakka": [39.01, 35.95], "nesa": [58.38, 37.95],
+      "filistin": [35.21, 31.77], "tirmiz": [67.28, 37.22], "musul": [43.12, 36.34], "curcan": [54.44, 36.84],
+      "kurtuba": [-4.77, 37.89], "endulus": [-4.77, 37.89], "harran": [39.03, 36.86], "medain": [44.58, 33.09],
+      "buhara": [64.43, 39.77], "tus": [59.52, 36.48], "askalan": [34.55, 31.67], "antakya": [36.16, 36.20],
+      "remle": [34.87, 31.93], "samerra": [43.88, 34.20], "ahvaz": [48.67, 31.32], "sicistan": [61.50, 31.03],
+      "halep": [37.16, 36.20], "isferain": [57.51, 37.08], "iskenderiye": [29.92, 31.20], "enbar": [43.72, 33.37],
+      "hulvan": [45.86, 34.46], "semerkand": [66.96, 39.65], "kazvin": [50.00, 36.27], "tuster": [48.85, 32.04],
+      "bahreyn": [50.55, 26.22], "taberistan": [52.35, 36.47], "beyt-i makdis": [35.21, 31.77], "kudus": [35.21, 31.77],
+      "beyrut": [35.50, 33.89], "kirman": [57.08, 30.28], "bikend": [64.01, 39.58], "baglan": [68.71, 36.13],
+      "hemedan": [48.51, 34.80], "serahs": [61.16, 36.54], "kess": [66.83, 39.06], "taif": [40.42, 21.27],
+      "eyle": [35.01, 29.53], "sind": [68.37, 25.39], "habesistan": [39.50, 11.50], "cizre": [42.19, 37.33],
+      "sur": [35.20, 33.27], "kayrevan": [10.10, 35.68], "ifrikiyye": [10.18, 36.80], "nusaybin": [41.22, 37.07],
+      "kum": [50.88, 34.64], "azerbaycan": [46.29, 38.08], "necran": [44.13, 17.49], "deylem": [49.90, 36.88],
+      "siraz": [52.53, 29.59], "beyhak": [57.68, 36.21], "esterabad": [54.44, 36.84], "dinever": [47.43, 34.58],
+      "cabiye": [36.03, 32.89], "yermuk": [35.95, 32.81], "zerenc": [61.86, 30.96], "malatya": [38.31, 38.35],
+      "adana": [35.32, 37.00], "ermeniyye": [44.51, 40.18], "tebuk": [36.57, 28.38], "hayber": [39.29, 25.70]
+    };
+
+    function resolveCityCoords(rawCity) {
+      const n = normTr(rawCity).replace(/\(.*?\)/g, '').trim();
+      if (!n) return null;
+      if (EXTENDED_CITY_COORDS[n]) return EXTENDED_CITY_COORDS[n];
+      for (const [k, coords] of Object.entries(EXTENDED_CITY_COORDS)) {
+        if (n === k || n.startsWith(k + ' ') || n.includes(k)) return coords;
+      }
+      const canon = mapToCanonicalCity(rawCity);
+      if (canon && CITY_COORDS[canon]) return CITY_COORDS[canon].coords;
+      return null;
+    }
+
+    function renderNarratorMiniMap(r) {
+      const wrap = document.getElementById('modalMiniMapWrap');
+      const svg = document.getElementById('modalMiniMapSvg');
+      const countEl = document.getElementById('modalMiniMapCount');
+      if (!wrap || !svg) return;
+
+      const isEn = currentLang === 'en';
+      const points = [];
+      const seenKeys = new Set();
+
+      // Nisbet şehri
+      const originRaw = r.c ? r.c.split(',')[0].trim() : '';
+      const originCoords = originRaw ? resolveCityCoords(originRaw) : null;
+      if (originCoords) {
+        const key = `${originCoords[0].toFixed(1)},${originCoords[1].toFixed(1)}`;
+        seenKeys.add(key);
+        points.push({ name: originRaw, coords: originCoords, isOrigin: true });
+      }
+
+      // Gidilen beldeler
+      r.v.forEach(city => {
+        const coords = resolveCityCoords(city);
+        if (!coords) return;
+        const key = `${coords[0].toFixed(1)},${coords[1].toFixed(1)}`;
+        if (seenKeys.has(key)) return;
+        seenKeys.add(key);
+        points.push({ name: city, coords, isOrigin: false });
+      });
+
+      if (points.length === 0) {
+        wrap.classList.add('hidden');
+        if (countEl) countEl.textContent = '';
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      if (countEl) {
+        countEl.textContent = isEn
+          ? `${points.length} location${points.length > 1 ? 's' : ''} mapped`
+          : `Haritada ${points.length} belde gösteriliyor`;
+      }
+
+      const w = 680;
+      const h = 230;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.innerHTML = '';
+
+      // Râvinin coğrafi yayılımına göre otomatik çerçevele
+      const lons = points.map(p => p.coords[0]);
+      const lats = points.map(p => p.coords[1]);
+      let minLon = Math.min(...lons), maxLon = Math.max(...lons);
+      let minLat = Math.min(...lats), maxLat = Math.max(...lats);
+      const padLon = Math.max(8, (maxLon - minLon) * 0.28);
+      const padLat = Math.max(5, (maxLat - minLat) * 0.35);
+      minLon -= padLon; maxLon += padLon;
+      minLat = Math.max(8, minLat - padLat);
+      maxLat = Math.min(49, maxLat + padLat);
+
+      const centerLon = (minLon + maxLon) / 2;
+      const centerLat = (minLat + maxLat) / 2;
+      const rad = Math.PI / 180;
+      const mercY = (la) => Math.log(Math.tan(Math.PI / 4 + (la * rad) / 2));
+      const spanX = Math.max(0.2, (maxLon - minLon) * rad);
+      const spanY = Math.max(0.12, mercY(maxLat) - mercY(minLat));
+      const scale = Math.min((w * 0.84) / spanX, (h * 0.80) / spanY);
+
+      const proj = ([lon, lat]) => [
+        (lon - centerLon) * rad * scale + w / 2,
+        (mercY(centerLat) - mercY(lat)) * scale + h / 2
+      ];
+      const ringToPath = (ring) => ring.map((pt, i) => {
+        const [x, y] = proj(pt);
+        return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ') + ' Z';
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const el = (tag, attrs = {}) => {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+        return node;
+      };
+
+      // Kara kütleleri & iç denizler
+      const landG = el('g');
+      BUILTIN_LAND_POLYGONS.forEach(ring => {
+        landG.appendChild(el('path', { d: ringToPath(ring), fill: '#F5F0E4', stroke: '#C5BBA4', 'stroke-width': 1 }));
+      });
+      BUILTIN_INLAND_SEAS.forEach(ring => {
+        landG.appendChild(el('path', { d: ringToPath(ring), fill: '#DCE8EC', stroke: '#B5C8CE', 'stroke-width': 0.9 }));
+      });
+      svg.appendChild(landG);
+
+      // Rihle yayları (Nisbet şehrinden gidilen beldelere)
+      const arcsG = el('g');
+      const originPt = points.find(p => p.isOrigin) || points[0];
+      const [ox, oy] = proj(originPt.coords);
+      points.forEach(pt => {
+        if (pt === originPt) return;
+        const [tx, ty] = proj(pt.coords);
+        const dx = tx - ox, dy = ty - oy;
+        const dr = Math.max(20, Math.sqrt(dx * dx + dy * dy) * 1.25);
+        arcsG.appendChild(el('path', {
+          d: `M${ox.toFixed(1)},${oy.toFixed(1)}A${dr.toFixed(1)},${dr.toFixed(1)} 0 0,1 ${tx.toFixed(1)},${ty.toFixed(1)}`,
+          fill: 'none',
+          stroke: '#B68D40',
+          'stroke-width': '1.8',
+          'stroke-opacity': '0.78',
+          'stroke-dasharray': '4,3'
+        }));
+      });
+      svg.appendChild(arcsG);
+
+      // Şehir noktaları & etiketleri
+      const dotsG = el('g');
+      points.forEach(pt => {
+        const [x, y] = proj(pt.coords);
+        const g = el('g', {
+          transform: `translate(${x.toFixed(1)},${y.toFixed(1)})`,
+          'data-filter-visited': pt.name,
+          style: 'cursor:pointer'
+        });
+        if (pt.isOrigin) {
+          g.appendChild(el('circle', { r: '9.5', fill: '#B68D40', 'fill-opacity': '0.28' }));
+          g.appendChild(el('circle', { r: '5.5', fill: '#0F242B', stroke: '#D4B062', 'stroke-width': '2' }));
+        } else {
+          g.appendChild(el('circle', { r: '4.5', fill: '#B68D40', stroke: '#FFFFFF', 'stroke-width': '1.4' }));
+        }
+        const lbl = el('text', {
+          y: pt.isOrigin ? '-12' : '-8',
+          'text-anchor': 'middle',
+          'font-size': pt.isOrigin ? '11' : '10',
+          'font-weight': pt.isOrigin ? '700' : '600',
+          fill: '#0F242B',
+          'paint-order': 'stroke',
+          stroke: '#FAF8F3',
+          'stroke-width': '2.6'
+        });
+        lbl.textContent = pt.name;
+        g.appendChild(lbl);
+        dotsG.appendChild(g);
+      });
+      svg.appendChild(dotsG);
+    }
+
     // Râvi Detay Modalını Aç
     function openNarratorModal(id) {
       const r = DATA.find(x => x.id === Number(id));
@@ -1155,6 +1351,9 @@
           </button>
         `).join('');
       }
+
+      // Mini Rihle Haritasını Çiz
+      renderNarratorMiniMap(r);
 
       // Hocaları Tablosu
       const teachersWrap = document.getElementById('modalTeachersWrap');
@@ -2225,6 +2424,9 @@
         methodCard2Body: "Eserde Nesâî 719. râvi olmasına karşın tabloya 702 râvi işlenmiştir. Aradaki fark, hâfız olarak anılan bazı isimlerin <em>Cevâmiu'l-kelim</em>'de rivayet kaydının bulunmamasından veya rivayetlerinin günümüze ulaşmamasından kaynaklanmaktadır.",
         methodCard3Title: "Âmâ Râviler ve Rihle Kısıtı",
         methodCard3Body: "Araştırma boyunca dikkat çeken hususlardan biri, âmâ (görme engelli) olan bazı râvilerin dönemin seyahat şartları sebebiyle uzun rihlelere çıkamayıp çoğunlukla kendi beldelerinde kalmalarıdır.",
+        miniMapOrigin: "Nisbet Şehri",
+        miniMapVisited: "Gidilen / Yaşanan Belde",
+        miniMapHint: "Şehre tıklayarak o beldenin râvilerini filtreleyebilirsiniz",
         methodCard4Title: "İlk 10 Hoca Sınırı & Proje Sonrası Güncelleme",
         methodCard4Body: "Her râvi için <em>Cevâmiu'l-kelim</em> verilerine göre en çok hadis rivayet ettiği <strong>en fazla 10 hocası</strong> esas alınmıştır. İlk aşamada eksik kalan hoca sayıları ile birlikte tespit edilen bazı hata ve eksikler proje sonrasında düzeltilip tamamlanarak güncel veri tabanına işlenmiştir (toplam <strong>6.922</strong> hoca–talebe bağlantısı). 1. tabakadaki 23 sahâbînin tekrarlarıyla toplam rivayet sayıları <em>Hadis Rivayet Coğrafyası</em> (2. Baskı) kitabından aktarılmış, sahâbenin birbirinden yaptığı rivayetlere dair hoca kayıtları da tabloya eklenmiştir."
       },
@@ -2314,6 +2516,9 @@
         methodCard2Body: "Although al-Nasāʾī is the 719th entry in <em>Tadhkirat al-Ḥuffāẓ</em>, 702 narrators were indexed in the database. The difference reflects scholars listed as <em>ḥuffāẓ</em> who lack surviving narration records in <em>Jawāmiʿ al-Kalim</em>.",
         methodCard3Title: "Blind Narrators & Travel Constraints",
         methodCard3Body: "A notable pattern observed in the biographical data is that blind narrators rarely undertook long-distance scholarly journeys (<em>riḥla</em>) due to historical travel conditions and generally remained in their home cities.",
+        miniMapOrigin: "Origin City (Nisba)",
+        miniMapVisited: "Visited / Resided City",
+        miniMapHint: "Click any city to filter narrators from that location",
         methodCard4Title: "Top-10 Teacher Cap & Post-Project Revision",
         methodCard4Body: "Each narrator's transmission network is scoped to <strong>at most the 10 teachers</strong> from whom they narrated the most hadiths according to <em>Jawāmiʿ al-Kalim</em>. Initially incomplete teacher counts, along with certain errors and omissions, were subsequently corrected and completed after the project (totaling <strong>6,922</strong> teacher–student links). For the 23 Companions in Generation 1, total narration counts (incl. repeats) are drawn from <em>Hadis Rivayet Coğrafyası</em> (2nd ed.), alongside their peer-Companion teacher records."
       }
