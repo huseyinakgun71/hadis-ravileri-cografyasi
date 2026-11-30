@@ -142,13 +142,13 @@
         <i data-lucide="database" class="w-4 h-4"></i><span data-i18n="navDatabaseMobile">Veri Tabanı (702 Râvi)</span>
       </button>
       <button type="button" data-tab="map" class="mobile-tab-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 flex items-center gap-2">
-        <i data-lucide="map" class="w-4 h-4"></i><span>Coğrafi Atlas</span>
+        <i data-lucide="map" class="w-4 h-4"></i><span data-i18n="navMap">Coğrafi Atlas</span>
       </button>
       <button type="button" data-tab="analytics" class="mobile-tab-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 flex items-center gap-2">
-        <i data-lucide="bar-chart-3" class="w-4 h-4"></i><span>Analiz & Grafikler</span>
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i><span data-i18n="navAnalytics">Analiz & Grafikler</span>
       </button>
       <button type="button" data-tab="about" class="mobile-tab-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 flex items-center gap-2">
-        <i data-lucide="book-open" class="w-4 h-4"></i><span>Proje & Bulgular</span>
+        <i data-lucide="book-open" class="w-4 h-4"></i><span data-i18n="navAbout">Proje & Bulgular</span>
       </button>
     </div>
   </header>
@@ -185,7 +185,7 @@
           <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2.5">
             <div data-i18n="kpiCitiesLabel" class="text-xs text-amber-200/90 font-medium">Belde / Şehir</div>
             <div id="kpiCities" class="text-xl sm:text-2xl font-bold text-white mt-0.5">168</div>
-            <div data-i18n="kpiCitiesSub" class="text-[11px] text-slate-300">Endülüs–Mâverâünnehir</div>
+            <div data-i18n="kpiCitiesSub" class="text-[11px] text-slate-300">Tüm İslam Coğrafyası</div>
           </div>
           <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2.5">
             <div data-i18n="kpiEdgesLabel" class="text-xs text-amber-200/90 font-medium">Hoca-Talebe Bağı</div>
@@ -258,11 +258,11 @@
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
           <div id="pageInfoTop" class="text-xs text-slate-500 mr-1">Sayfa 1 / 30</div>
-          <button id="resetFiltersBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-stone-200 hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5 shadow-2xs">
+          <button id="resetFiltersBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-stone-200 hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5 shadow-sm">
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
             <span data-i18n="btnReset">Sıfırla</span>
           </button>
-          <button id="exportCsvBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-white bg-emeraldInk hover:bg-deepTeal rounded-lg transition flex items-center gap-1.5 shadow-2xs">
+          <button id="exportCsvBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-white bg-emeraldInk hover:bg-deepTeal rounded-lg transition flex items-center gap-1.5 shadow-sm">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span data-i18n="btnCsv">CSV İndir</span>
           </button>
@@ -367,10 +367,10 @@
           </div>
           <div class="px-4 py-2.5 bg-parchment/60 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
             <div class="flex items-center gap-3">
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B68D40] inline-block"></span> Hicaz</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0F766E] inline-block"></span> Irak</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#9F1239] inline-block"></span> Horasan & Mâverâünnehir</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#1D4ED8] inline-block"></span> Şam / Mısır / Diğer</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B68D40] inline-block"></span> <span data-i18n="legendHijaz">Hicaz</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0F766E] inline-block"></span> <span data-i18n="legendIraq">Irak</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#9F1239] inline-block"></span> <span data-i18n="legendKhurasan">Horasan & Mâverâünnehir</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#1D4ED8] inline-block"></span> <span data-i18n="legendOther">Şam / Mısır / Diğer</span></span>
             </div>
             <span data-i18n="mapLegendHint">Daire boyutu seçili tabakadaki yoğunluğu gösterir</span>
           </div>
@@ -599,7 +599,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 data-i18n="aboutFindingsTitle" class="font-serif text-lg font-bold text-deepTeal">Tabakalara Göre Tarihsel ve Coğrafi Bulgular</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Proje raporunun 4. bölümünde (Bulgular ve Sonuç) tespit edilen 10 tabakanın coğrafi dönüşümü.</p>
+            <p data-i18n="aboutFindingsSub" class="text-xs text-slate-500 mt-0.5">Proje raporunun 4. bölümünde (Bulgular ve Sonuç) tespit edilen 10 tabakanın coğrafi dönüşümü.</p>
           </div>
         </div>
         <div id="tabakaFindingsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
@@ -650,7 +650,7 @@
   </footer>
 
   <!-- Râvi Detay Modalı -->
-  <div id="narratorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div id="narratorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="bg-white rounded-2xl shadow-2xl border border-stone-200 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
       <!-- Modal Başlık -->
       <div class="bg-deepTeal text-white px-5 py-4 flex items-start justify-between gap-4">
@@ -797,12 +797,12 @@
     // Türkçe + şapkalı harf normalizasyonu
     function normTr(str) {
       if (!str) return "";
-      return str
+      return String(str)
         .toLocaleLowerCase('tr-TR')
-        .replace(/[âàá]/g, 'a')
-        .replace(/[îìíı]/g, 'i')
-        .replace(/[ûùú]/g, 'u')
-        .replace(/[‘’'`]/g, '')
+        .replace(/ı/g, 'i')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f\u064B-\u0652\u0670]/g, '')
+        .replace(/[‘’'`´ʿʾ]/g, '')
         .replace(/\s+/g, ' ')
         .trim();
     }
@@ -817,27 +817,52 @@
         .replace(/'/g, "&#39;");
     }
 
+    // "Rey, Kûfe" / "Tinnîs (Mısır)" / "Medine?" gibi çoklu şehir ifadelerini yazılış sırasıyla parçalara ayır
+    function splitCityParts(rawStr) {
+      if (!rawStr) return [];
+      const parts = [];
+      String(rawStr).split(/[,;]| ve /).forEach(seg => {
+        const outer = seg.replace(/\(.*?\)/g, ' ');
+        const inner = (seg.match(/\(([^)]*)\)/) || [])[1];
+        [outer, inner].forEach(x => {
+          const n = normTr(x || '').replace(/[?.!]/g, '').trim();
+          if (n) parts.push(n);
+        });
+      });
+      return parts;
+    }
+
+    const CANON_ALIAS_INDEX = Object.entries(CITY_COORDS).map(([canon, info]) => ({
+      canon,
+      aliases: info.aliases.map(normTr)
+    }));
+
     function mapToCanonicalCity(rawName) {
-      const n = normTr(rawName);
-      if (!n) return null;
-      for (const [canon, info] of Object.entries(CITY_COORDS)) {
-        for (const alias of info.aliases) {
-          if (n === normTr(alias) || n.includes(normTr(alias))) {
-            return canon;
-          }
+      for (const part of splitCityParts(rawName)) {
+        const words = part.split(/[\s-]+/);
+        for (const { canon, aliases } of CANON_ALIAS_INDEX) {
+          if (aliases.some(a => part === a || words.includes(a))) return canon;
         }
       }
       return null;
     }
 
+    const REGION_KEYWORDS = [
+      ["Hicaz", ["medine", "mekke", "hicaz", "taif"]],
+      ["Irak", ["basra", "kufe", "bagdat", "bagdad", "vasit", "musul", "irak", "enbar", "anber", "medain", "samerra", "hulvan"]],
+      ["Horasan", ["horasan", "merv", "nisabur", "rey", "belh", "nesa", "herat", "tirmiz", "buhara", "semerkand", "tus", "isfahan", "sicistan", "bikend", "isferain", "curcan", "hemedan", "kazvin", "beyhak", "talikan", "herevi", "serahs", "taberistan", "kess", "cuzcan", "esterabad", "fars", "fesa", "tahran", "kirman", "bagsur", "merruz", "merverruz", "busenc", "nesef", "firyab", "ahvaz"]],
+      ["Şam", ["sam", "dimask", "humus", "filistin", "remle", "askalan", "beyrut", "halep"]],
+      ["Mısır", ["misir", "iskenderiye"]]
+    ];
+
+    // Bölge, ilk yazılan ve bölgesi tanınan şehre göre belirlenir
     function classifyRegion(nisbetStr) {
-      const n = normTr(nisbetStr);
-      if (!n) return "Diğer";
-      if (n.includes("medine") || n.includes("mekke") || n.includes("hicaz") || n.includes("taif")) return "Hicaz";
-      if (n.includes("basra") || n.includes("kufe") || n.includes("bagdat") || n.includes("vasit") || n.includes("musul") || n.includes("irak") || n.includes("enbar") || n.includes("medain")) return "Irak";
-      if (n.includes("horasan") || n.includes("merv") || n.includes("nisabur") || n.includes("rey") || n.includes("belh") || n.includes("nesa") || n.includes("herat") || n.includes("tirmiz") || n.includes("buhara") || n.includes("semerkand") || n.includes("tus") || n.includes("isfahan") || n.includes("sicistan") || n.includes("bikend") || n.includes("isferain") || n.includes("curcan") || n.includes("hemedan") || n.includes("kazvin") || n.includes("beyhak")) return "Horasan";
-      if (n.includes("sam") || n.includes("dimask") || n.includes("humus") || n.includes("filistin") || n.includes("remle") || n.includes("askalan") || n.includes("beyrut")) return "Şam";
-      if (n.includes("misir") || n.includes("iskenderiye")) return "Mısır";
+      for (const part of splitCityParts(nisbetStr)) {
+        const words = part.split(/[\s-]+/);
+        for (const [region, keys] of REGION_KEYWORDS) {
+          if (keys.some(k => words.some(w => w === k || (k.length >= 4 && w.startsWith(k))))) return region;
+        }
+      }
       return "Diğer";
     }
 
@@ -963,7 +988,7 @@
       const allBtn = document.createElement('button');
       allBtn.type = 'button';
       allBtn.dataset.tabaka = 'all';
-      allBtn.className = 'tabaka-pill flex-auto text-center px-1.5 py-1.5 rounded-xl text-xs font-semibold transition whitespace-nowrap border border-deepTeal bg-deepTeal text-white shadow-2xs';
+      allBtn.className = 'tabaka-pill flex-auto text-center px-1.5 py-1.5 rounded-xl text-xs font-semibold transition whitespace-nowrap border border-deepTeal bg-deepTeal text-white shadow-sm';
       allBtn.innerHTML = 'Tümü <span class="text-[11px] opacity-75 font-normal">(702)</span>';
       pillsWrap.appendChild(allBtn);
 
@@ -1042,7 +1067,7 @@
         btn.classList.toggle('bg-deepTeal', active);
         btn.classList.toggle('border-deepTeal', active);
         btn.classList.toggle('text-white', active);
-        btn.classList.toggle('shadow-2xs', active);
+        btn.classList.toggle('shadow-sm', active);
         btn.classList.toggle('bg-parchmentDark/70', !active);
         btn.classList.toggle('border-stone-200/80', !active);
         btn.classList.toggle('text-slate-700', !active);
@@ -1081,7 +1106,7 @@
               <td class="py-3 px-3">
                 <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-800">
                   <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${REGION_COLORS[r._region] || '#64748B'}"></span>
-                  ${escapeHtml(r.c || 'Belirtilmemiş')}
+                  ${escapeHtml(r.c || (currentLang === 'en' ? 'Unspecified' : 'Belirtilmemiş'))}
                 </span>
               </td>
               <td class="py-3 px-4 hidden lg:table-cell">
@@ -1151,8 +1176,12 @@
       const n = normTr(rawCity).replace(/\(.*?\)/g, '').trim();
       if (!n) return null;
       if (EXTENDED_CITY_COORDS[n]) return EXTENDED_CITY_COORDS[n];
+      const words = n.split(/[\s-]+/);
       for (const [k, coords] of Object.entries(EXTENDED_CITY_COORDS)) {
-        if (n === k || n.startsWith(k + ' ') || n.includes(k)) return coords;
+        if (n.startsWith(k + ' ') || words.includes(k)) return coords;
+      }
+      for (const [k, coords] of Object.entries(EXTENDED_CITY_COORDS)) {
+        if (k.length >= 4 && words.some(w => w.startsWith(k))) return coords;
       }
       const canon = mapToCanonicalCity(rawCity);
       if (canon && CITY_COORDS[canon]) return CITY_COORDS[canon].coords;
@@ -1797,8 +1826,8 @@
           const rect = document.getElementById('mapContainer').getBoundingClientRect();
           tooltip.innerHTML = `
             <div class="font-bold text-amber-200">${escapeHtml(d.name)}</div>
-            <div class="mt-0.5">Nisbet Edilen: <strong>${d.nisbet}</strong> râvi</div>
-            <div>Ziyaret / Rihle: <strong>${d.visited}</strong> kayıt</div>
+            <div class="mt-0.5">${currentLang === 'en' ? 'Origin narrators' : 'Nisbet Edilen'}: <strong>${d.nisbet}</strong> ${currentLang === 'en' ? '' : 'râvi'}</div>
+            <div>${currentLang === 'en' ? 'Visits / Riḥla' : 'Ziyaret / Rihle'}: <strong>${d.visited}</strong> ${currentLang === 'en' ? 'records' : 'kayıt'}</div>
           `;
           tooltip.classList.remove('hidden');
           tooltip.style.left = `${Math.min(rect.width - 190, Math.max(8, event.clientX - rect.left + 12))}px`;
@@ -1837,14 +1866,22 @@
         citiesLayer.appendChild(g);
       });
 
-      const tLabel = state.mapTabaka === 'all' ? 'Tüm Tabakalar (1–10)' : `${state.mapTabaka}. Tabaka (${TABAKA_META[state.mapTabaka].desc})`;
-      document.getElementById('mapSubtitle').textContent = `${tLabel} • ${metric === 'nisbet' ? 'Nisbet Edilen Râvi Sayısı' : 'Ziyaret / Rihle Yoğunluğu'}`;
+      const isEn = currentLang === 'en';
+      const tLabel = state.mapTabaka === 'all'
+        ? (isEn ? 'All Generations (1–10)' : 'Tüm Tabakalar (1–10)')
+        : (isEn ? `Generation ${state.mapTabaka}` : `${state.mapTabaka}. Tabaka (${TABAKA_META[state.mapTabaka].desc})`);
+      const mLabel = metric === 'nisbet'
+        ? (isEn ? 'Narrators by Origin' : 'Nisbet Edilen Râvi Sayısı')
+        : (isEn ? 'Travel / Riḥla Density' : 'Ziyaret / Rihle Yoğunluğu');
+      document.getElementById('mapSubtitle').textContent = `${tLabel} • ${mLabel}`;
     }
 
     function updateCityPanel(cityName, stats) {
       const meta = CITY_COORDS[cityName] || CITY_COORDS['Bağdat'];
       const st = stats[cityName] || { nisbet: 0, visited: 0, narrators: [], connections: {} };
-      document.getElementById('cityRegionBadge').textContent = `${meta.region} Bölgesi`;
+      const isEn = currentLang === 'en';
+      const REGION_EN = { "Hicaz": "Hijaz", "Irak": "Iraq", "Horasan": "Khurasan", "Şam": "Syria (al-Shām)", "Mısır": "Egypt", "Diğer": "Other" };
+      document.getElementById('cityRegionBadge').textContent = isEn ? `${REGION_EN[meta.region] || meta.region} Region` : `${meta.region} Bölgesi`;
       document.getElementById('cityPanelName').textContent = cityName;
       document.getElementById('cityNisbetCount').textContent = st.nisbet.toLocaleString('tr-TR');
       document.getElementById('cityVisitedCount').textContent = st.visited.toLocaleString('tr-TR');
@@ -1852,7 +1889,7 @@
       const connWrap = document.getElementById('cityConnectionsList');
       const topConns = Object.entries(st.connections).sort((a, b) => b[1] - a[1]).slice(0, 8);
       if (topConns.length === 0) {
-        connWrap.innerHTML = '<span class="text-xs text-slate-400">Bu tabakada şehirler arası bağlantı kaydı yok.</span>';
+        connWrap.innerHTML = `<span class="text-xs text-slate-400">${isEn ? 'No inter-city links recorded for this generation.' : 'Bu tabakada şehirler arası bağlantı kaydı yok.'}</span>`;
       } else {
         connWrap.innerHTML = topConns.map(([c, cnt]) => `
           <button type="button" data-select-map-city="${escapeHtml(c)}" class="px-2 py-1 rounded-lg bg-parchmentDark hover:bg-antiqueGold hover:text-white text-[11px] font-medium text-deepTeal transition">
@@ -1873,15 +1910,15 @@
       uniqueNarrators.sort((a, b) => b.tr - a.tr);
 
       if (uniqueNarrators.length === 0) {
-        narWrap.innerHTML = '<div class="text-xs text-slate-400 py-2">Seçilen tabakada bu şehirde kayıtlı râvi bulunmuyor.</div>';
+        narWrap.innerHTML = `<div class="text-xs text-slate-400 py-2">${isEn ? 'No narrators recorded for this city in the selected generation.' : 'Seçilen tabakada bu şehirde kayıtlı râvi bulunmuyor.'}</div>`;
       } else {
         narWrap.innerHTML = uniqueNarrators.slice(0, 12).map(n => `
           <button type="button" data-open-id="${n.id}" class="w-full text-left px-3 py-2 rounded-xl bg-parchment/70 hover:bg-parchmentDark border border-stone-200/60 transition flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(n.n)}</div>
-              <div class="text-[11px] text-slate-500">${n.t}. Tabaka • ${escapeHtml(n.d || 'Vefat bilinmiyor')}</div>
+              <div class="text-[11px] text-slate-500">${isEn ? `Gen. ${n.t}` : `${n.t}. Tabaka`} • ${escapeHtml(n.d || (isEn ? 'Death date unknown' : 'Vefat bilinmiyor'))}</div>
             </div>
-            <span class="text-[11px] font-semibold text-antiqueGold shrink-0">${n.tr > 0 ? n.tr.toLocaleString('tr-TR') + ' riv.' : 'Detay'}</span>
+            <span class="text-[11px] font-semibold text-antiqueGold shrink-0">${n.tr > 0 ? n.tr.toLocaleString('tr-TR') + (isEn ? ' narr.' : ' riv.') : (isEn ? 'Details' : 'Detay')}</span>
           </button>
         `).join('');
       }
@@ -1893,11 +1930,11 @@
       if (state.timelineTimer) {
         clearInterval(state.timelineTimer);
         state.timelineTimer = null;
-        btnLabel.textContent = 'Tabakaları Oynat';
+        btnLabel.textContent = currentLang === 'en' ? 'Play Generations' : 'Tabakaları Oynat';
         return;
       }
       let current = state.mapTabaka === 'all' ? 1 : Number(state.mapTabaka);
-      btnLabel.textContent = 'Durdur';
+      btnLabel.textContent = currentLang === 'en' ? 'Stop' : 'Durdur';
       const step = () => {
         state.mapTabaka = String(current);
         document.getElementById('mapTabakaSelect').value = String(current);
@@ -1906,7 +1943,7 @@
         if (current > 10) {
           clearInterval(state.timelineTimer);
           state.timelineTimer = null;
-          btnLabel.textContent = 'Tabakaları Oynat';
+          btnLabel.textContent = currentLang === 'en' ? 'Play Generations' : 'Tabakaları Oynat';
         }
       };
       step();
@@ -1914,19 +1951,23 @@
     }
 
     // ==================== ANALİZ & GRAFİKLER ====================
+    let chartInstances = [];
     function initAnalytics() {
       chartsInitialized = true;
+      chartInstances.forEach(c => c.destroy());
+      chartInstances = [];
+      const isEn = currentLang === 'en';
 
       // 1. Tabaka Dağılımı
-      const tabakaLabels = Array.from({ length: 10 }, (_, i) => `${i + 1}. Tabaka`);
+      const tabakaLabels = Array.from({ length: 10 }, (_, i) => isEn ? `Gen. ${i + 1}` : `${i + 1}. Tabaka`);
       const tabakaVals = Array.from({ length: 10 }, (_, i) => TABAKA_META[i + 1].count);
 
-      new Chart(document.getElementById('tabakaChart'), {
+      chartInstances.push(new Chart(document.getElementById('tabakaChart'), {
         type: 'bar',
         data: {
           labels: tabakaLabels,
           datasets: [{
-            label: 'Râvi Sayısı',
+            label: isEn ? 'Narrators' : 'Râvi Sayısı',
             data: tabakaVals,
             backgroundColor: tabakaVals.map((v, i) => i === 7 ? '#B68D40' : '#0F242B'),
             borderRadius: 6
@@ -1941,7 +1982,7 @@
             x: { grid: { display: false } }
           }
         }
-      });
+      }));
 
       // 2. Bölgelerin Tabakalara Göre Kayması (Gerçek 702 kayıttan hesaplanan)
       const regions = ['Hicaz', 'Irak', 'Horasan', 'Şam', 'Mısır'];
@@ -1953,16 +1994,16 @@
         });
       });
 
-      new Chart(document.getElementById('regionShiftChart'), {
+      chartInstances.push(new Chart(document.getElementById('regionShiftChart'), {
         type: 'line',
         data: {
           labels: tabakaLabels,
           datasets: [
-            { label: 'Irak', data: regionSeries['Irak'], borderColor: '#0F766E', backgroundColor: '#0F766E', tension: 0.3, borderWidth: 2.5 },
-            { label: 'Horasan & Mâverâünnehir', data: regionSeries['Horasan'], borderColor: '#9F1239', backgroundColor: '#9F1239', tension: 0.3, borderWidth: 2.5 },
-            { label: 'Hicaz', data: regionSeries['Hicaz'], borderColor: '#B68D40', backgroundColor: '#B68D40', tension: 0.3, borderWidth: 2.5 },
-            { label: 'Şam', data: regionSeries['Şam'], borderColor: '#1D4ED8', backgroundColor: '#1D4ED8', tension: 0.3, borderWidth: 2 },
-            { label: 'Mısır', data: regionSeries['Mısır'], borderColor: '#64748B', backgroundColor: '#64748B', tension: 0.3, borderWidth: 2, borderDash: [4, 4] }
+            { label: isEn ? 'Iraq' : 'Irak', data: regionSeries['Irak'], borderColor: '#0F766E', backgroundColor: '#0F766E', tension: 0.3, borderWidth: 2.5 },
+            { label: isEn ? 'Khurasan & Transoxiana' : 'Horasan & Mâverâünnehir', data: regionSeries['Horasan'], borderColor: '#9F1239', backgroundColor: '#9F1239', tension: 0.3, borderWidth: 2.5 },
+            { label: isEn ? 'Hijaz' : 'Hicaz', data: regionSeries['Hicaz'], borderColor: '#B68D40', backgroundColor: '#B68D40', tension: 0.3, borderWidth: 2.5 },
+            { label: isEn ? 'Syria (al-Shām)' : 'Şam', data: regionSeries['Şam'], borderColor: '#1D4ED8', backgroundColor: '#1D4ED8', tension: 0.3, borderWidth: 2 },
+            { label: isEn ? 'Egypt' : 'Mısır', data: regionSeries['Mısır'], borderColor: '#64748B', backgroundColor: '#64748B', tension: 0.3, borderWidth: 2, borderDash: [4, 4] }
           ]
         },
         options: {
@@ -1974,7 +2015,7 @@
             x: { grid: { display: false } }
           }
         }
-      });
+      }));
 
       // 3. En Çok Nisbet Edilen İlk 12 Şehir
       const nisbetMap = {};
@@ -1983,12 +2024,12 @@
       });
       const topNisbet = Object.entries(nisbetMap).sort((a, b) => b[1] - a[1]).slice(0, 12);
 
-      new Chart(document.getElementById('topNisbetChart'), {
+      chartInstances.push(new Chart(document.getElementById('topNisbetChart'), {
         type: 'bar',
         data: {
           labels: topNisbet.map(x => x[0]),
           datasets: [{
-            label: 'Nisbet Edilen Râvi',
+            label: isEn ? 'Narrators by Origin' : 'Nisbet Edilen Râvi',
             data: topNisbet.map(x => x[1]),
             backgroundColor: '#163A42',
             borderRadius: 5
@@ -2004,7 +2045,7 @@
             y: { grid: { display: false } }
           }
         }
-      });
+      }));
 
       // 4. En Çok Ziyaret Edilen İlk 12 Şehir
       const visitedMap = {};
@@ -2013,12 +2054,12 @@
       });
       const topVisited = Object.entries(visitedMap).sort((a, b) => b[1] - a[1]).slice(0, 12);
 
-      new Chart(document.getElementById('topVisitedChart'), {
+      chartInstances.push(new Chart(document.getElementById('topVisitedChart'), {
         type: 'bar',
         data: {
           labels: topVisited.map(x => x[0]),
           datasets: [{
-            label: 'Ziyaret / Rihle Kaydı',
+            label: isEn ? 'Visit / Riḥla Records' : 'Ziyaret / Rihle Kaydı',
             data: topVisited.map(x => x[1]),
             backgroundColor: '#B68D40',
             borderRadius: 5
@@ -2034,7 +2075,7 @@
             y: { grid: { display: false } }
           }
         }
-      });
+      }));
 
       // Liderlik Tablosu 1: En Çok Rivayet Alınan İlk 10 Hoca
       const teacherCounts = {};
@@ -2052,7 +2093,7 @@
               ${escapeHtml(name)}
             </button>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-900 text-xs font-semibold shrink-0">${cnt} talebe</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-900 text-xs font-semibold shrink-0">${cnt} ${isEn ? 'students' : 'talebe'}</span>
         </div>
       `).join('');
 
@@ -2066,10 +2107,10 @@
               <button type="button" data-open-id="${r.id}" class="text-sm font-semibold text-slate-800 hover:text-antiqueGold hover:underline truncate block text-left">
                 ${escapeHtml(r.n)}
               </button>
-              <div class="text-[11px] text-slate-500 truncate">${r.t}. Tabaka • ${escapeHtml(r.c || '—')}</div>
+              <div class="text-[11px] text-slate-500 truncate">${isEn ? `Gen. ${r.t}` : `${r.t}. Tabaka`} • ${escapeHtml(r.c || '—')}</div>
             </div>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200/70 text-xs font-semibold shrink-0">${r.v.length} belde</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200/70 text-xs font-semibold shrink-0">${r.v.length} ${isEn ? 'cities' : 'belde'}</span>
         </div>
       `).join('');
     }
@@ -2396,7 +2437,7 @@
         kpiRavilerLabel: "İncelenen Râvi",
         kpiRavilerSub: "1–10. Tabaka",
         kpiCitiesLabel: "Belde / Şehir",
-        kpiCitiesSub: "Endülüs–Mâverâünnehir",
+        kpiCitiesSub: "Tüm İslam Coğrafyası",
         kpiEdgesLabel: "Hoca-Talebe Bağı",
         kpiEdgesSub: "İlk 10 Hoca Kaydı",
         kpiNarrationsLabel: "Rivayet Toplamı",
@@ -2452,6 +2493,11 @@
         aboutMethodTitle: "Gereç, Yöntem ve Temel Metodolojik Tespitler",
         aboutFindingsTitle: "Tabakalara Göre Tarihsel ve Coğrafi Bulgular",
         aboutBibTitle: "Kaynakça",
+        aboutFindingsSub: "Proje raporunun 4. bölümünde (Bulgular ve Sonuç) tespit edilen 10 tabakanın coğrafi dönüşümü.",
+        legendHijaz: "Hicaz",
+        legendIraq: "Irak",
+        legendKhurasan: "Horasan & Mâverâünnehir",
+        legendOther: "Şam / Mısır / Diğer",
         footerLicense: '<span>© 2023–2026 • Bu çalışma </span><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="text-amber-200 underline hover:text-white font-medium">CC BY-NC 4.0</a><span> lisansı ile sunulmaktadır (kaynak göstermek şartıyla ticari olmayan kullanıma açıktır).</span>',
         footerGemini: 'Web arayüzü ve veri görselleştirme <span class="text-slate-200 font-medium">Google Gemini</span> desteğiyle geliştirilmiştir.',
         modalBirthLabel: "Doğum Tarihi",
@@ -2490,7 +2536,7 @@
         kpiRavilerLabel: "Narrators Indexed",
         kpiRavilerSub: "Generations 1–10",
         kpiCitiesLabel: "Cities / Regions",
-        kpiCitiesSub: "Al-Andalus to Transoxiana",
+        kpiCitiesSub: "Across the Islamic World",
         kpiEdgesLabel: "Transmission Links",
         kpiEdgesSub: "Top 10 Teachers Each",
         kpiNarrationsLabel: "Total Narrations",
@@ -2546,6 +2592,11 @@
         aboutMethodTitle: "Materials, Methodology & Key Findings",
         aboutFindingsTitle: "Historical & Geographical Findings by Generation",
         aboutBibTitle: "Bibliography",
+        aboutFindingsSub: "Geographical transformation across the 10 generations, as identified in Chapter 4 (Findings and Conclusion) of the project report.",
+        legendHijaz: "Hijaz",
+        legendIraq: "Iraq",
+        legendKhurasan: "Khurasan & Transoxiana",
+        legendOther: "Syria / Egypt / Other",
         footerLicense: '<span>© 2023–2026 • Licensed under </span><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="text-amber-200 underline hover:text-white font-medium">CC BY-NC 4.0</a><span> (open for non-commercial academic use with attribution).</span>',
         footerGemini: 'Web interface and data visualizations developed with <span class="text-slate-200 font-medium">Google Gemini</span>.',
         modalBirthLabel: "Birth Date",
@@ -2613,6 +2664,14 @@
         }
       });
 
+      // Harita tabaka seçici
+      document.querySelectorAll('#mapTabakaSelect option').forEach(opt => {
+        if (!opt.dataset.trLabel) opt.dataset.trLabel = opt.textContent;
+        opt.textContent = currentLang === 'en'
+          ? (opt.value === 'all' ? 'All Generations (1–10)' : `Generation ${opt.value}`)
+          : opt.dataset.trLabel;
+      });
+
       // Özet dil geçişini senkronize et
       state.abstractLang = currentLang;
       const absTr = document.getElementById('abstractTr');
@@ -2639,6 +2698,7 @@
 
       renderDatabase();
       if (mapInitialized) renderMapOverlay();
+      if (chartsInitialized) initAnalytics();
       if (state.selectedNarratorId) openNarratorModal(state.selectedNarratorId);
     }
 
