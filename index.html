@@ -330,6 +330,12 @@
           <p data-i18n="emptyTitle" class="font-medium text-slate-700">Seçilen kriterlere uygun râvi bulunamadı.</p>
           <p data-i18n="emptyDesc" class="text-xs text-slate-500 mt-1">Arama terimini değiştirmeyi veya filtreleri sıfırlamayı deneyebilirsiniz.</p>
           <div id="emptySuggestion" class="hidden mt-3"></div>
+          <div class="mt-4">
+            <button id="emptyResetBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-stone-200 hover:bg-stone-100 rounded-lg transition shadow-sm">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span data-i18n="btnReset">Sıfırla</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -382,6 +388,11 @@
             <input id="toggleRoutesCheckbox" type="checkbox" checked class="rounded border-stone-300 text-deepTeal focus:ring-antiqueGold">
             <span data-i18n="mapShowRoutes">Rivayet Ağını Göster</span>
           </label>
+
+          <button id="resetMapBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-stone-200 hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btnReset">Sıfırla</span>
+          </button>
         </div>
       </div>
 
@@ -3320,6 +3331,9 @@
         renderDatabase();
         showToast(currentLang === 'en' ? 'All filters have been reset.' : 'Tüm filtreler sıfırlandı.');
       });
+      document.getElementById('emptyResetBtn').addEventListener('click', () => {
+        document.getElementById('resetFiltersBtn').click();
+      });
       document.getElementById('exportCsvBtn').addEventListener('click', exportFilteredCsv);
 
       // Sayfalama
@@ -3423,6 +3437,30 @@
       document.getElementById('mapZoomInBtn').addEventListener('click', () => zoomMapBy(1.3));
       document.getElementById('mapZoomOutBtn').addEventListener('click', () => zoomMapBy(0.77));
       document.getElementById('mapZoomResetBtn').addEventListener('click', () => resetMapZoom());
+      document.getElementById('resetMapBtn').addEventListener('click', () => {
+        if (state.timelineTimer) {
+          clearInterval(state.timelineTimer);
+          state.timelineTimer = null;
+          document.getElementById('playTimelineLabel').textContent = currentLang === 'en' ? 'Play Generations' : 'Tabakaları Oynat';
+        }
+        state.mapMetric = 'nisbet';
+        document.querySelectorAll('.map-metric-btn').forEach(b => {
+          const act = b.dataset.mapMetric === 'nisbet';
+          b.classList.toggle('bg-deepTeal', act);
+          b.classList.toggle('text-white', act);
+          b.classList.toggle('bg-stone-100', !act);
+          b.classList.toggle('text-slate-700', !act);
+        });
+        state.mapTabaka = 'all';
+        document.getElementById('mapTabakaSelect').value = 'all';
+        state.showRoutes = true;
+        document.getElementById('toggleRoutesCheckbox').checked = true;
+        state.selectedMapCity = 'Bağdat';
+        document.getElementById('cityQuickSelect').value = 'Bağdat';
+        resetMapZoom();
+        renderMapOverlay();
+        showToast(currentLang === 'en' ? 'Geographical Atlas has been reset.' : 'Coğrafi Atlas sıfırlandı.');
+      });
       document.getElementById('cityConnectionsList').addEventListener('click', e => {
         const btn = e.target.closest('[data-select-map-city]');
         if (!btn) return;
