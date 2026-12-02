@@ -986,8 +986,10 @@
         .normalize('NFD')
         .replace(/[\u0300-\u036f\u064B-\u065F\u0670\u0640]/g, '')
         .replace(/[أإآٱ]/g, 'ا')
-        .replace(/ى/g, 'ي')
-        .replace(/ة/g, 'ه')
+        .replace(/[ىیۍېێ]/g, 'ي')
+        .replace(/ک/g, 'ك')
+        .replace(/[ةەۀھ]/g, 'ه')
+        .replace(/[\u200B-\u200F\uFEFF]/g, '')
         .replace(/[‘’'`´ʿʾ]/g, '')
         .replace(/\s+/g, ' ')
         .trim();
@@ -1279,10 +1281,12 @@
     function searchMatchRank(r, pq) {
       if (!pq || !pq.key) return 0;
       if (r._nameKeyMain === pq.key || r._arabicKey === pq.key) return 0;
-      if (r._nameKey.includes(pq.key)) return 1;
-      if (tokensMatch(r._nameKey, pq.toks)) return 2;
-      if (tokensMatch(r._cityKey, pq.toks)) return 3;
-      return 4;
+      if (r._nameKeyMain.startsWith(pq.key + ' ') || r._arabicKey.startsWith(pq.key + ' ')) return 1;
+      if ((' ' + r._nameKeyMain + ' ').includes(' ' + pq.key + ' ') || (' ' + r._arabicKey + ' ').includes(' ' + pq.key + ' ')) return 2;
+      if (r._nameKey.includes(pq.key)) return 3;
+      if (tokensMatch(r._nameKey, pq.toks)) return 4;
+      if (tokensMatch(r._cityKey, pq.toks)) return 5;
+      return 6;
     }
 
     // Tek bir hoca kaydı sorguya uyuyor mu? (yaklaşık modda ünsüz iskeleti)
@@ -1337,7 +1341,7 @@
         res = res.slice().sort((a, b) => b.v.length - a.v.length || a.id - b.id);
       } else if (state.sortBy === 'name_asc') {
         res = res.slice().sort((a, b) => a.n.localeCompare(b.n, 'tr'));
-      } else if (q && state.searchScope === 'all') {
+      } else if (q && state.searchScope !== 'teacher') {
         res = res.slice().sort((a, b) => searchMatchRank(a, pq) - searchMatchRank(b, pq) || a.id - b.id);
       }
       return res;
@@ -1801,7 +1805,7 @@
                   <tr class="hover:bg-parchment/60">
                     <td class="py-2 px-3 text-slate-400 font-mono">${i + 1}</td>
                     <td class="py-2 px-3">
-                      <button type="button" data-jump-teacher="${escapeHtml(tc.h)}" class="font-semibold text-deepTeal hover:text-antiqueGold hover:underline text-left">
+                      <button type="button" data-jump-teacher="${escapeHtml(tc.h)}" data-jump-ar="${escapeHtml(tc.ha || '')}" class="font-semibold text-deepTeal hover:text-antiqueGold hover:underline text-left">
                         ${escapeHtml(tc.h)}
                       </button>${tc.ha ? `<div class="text-[11px] text-slate-500 mt-0.5" dir="rtl" lang="ar">${escapeHtml(tc.ha)}</div>` : ''}
                     </td>
@@ -1824,8 +1828,11 @@
 
       // Ters Arama: Bu Râviden Rivayet Alan Talebeler
       const myNorm = normTr(r.n.split('(')[0]);
+      const myAr = r._arabicKey;
+      const myArUnique = myAr && DATA.filter(x => x._arabicKey === myAr).length === 1;
       const students = DATA.filter(other =>
         other.id !== r.id && other.tc.some(tc => {
+          if (myArUnique && tc.ha && searchKey(tc.ha) === myAr) return true;
           const tn = normTr(tc.h);
           return tn === myNorm || (myNorm.length > 6 && (tn.includes(myNorm) || myNorm.includes(tn)));
         })
@@ -3145,7 +3152,7 @@
       if (fb) { insFlowMetric = fb.dataset.flowMetric; renderFlowMatrix(computeInsights()); return; }
       if (!e.target.closest('#view-insights')) return;
       const tBtn = e.target.closest('[data-jump-teacher]');
-      if (tBtn) { jumpToTeacher(tBtn.dataset.jumpTeacher); return; }
+      if (tBtn) { jumpToTeacher(tBtn.dataset.jumpTeacher, tBtn.dataset.jumpAr); return; }
       const nBtn = e.target.closest('[data-open-id]');
       if (nBtn) { openNarratorModal(nBtn.dataset.openId); return; }
       const gBtn = e.target.closest('[data-goto-tabaka]');
@@ -3197,10 +3204,23 @@
     }
 
     // Hoca Adından Profil Bul veya Talebelerini Listele
-    function jumpToTeacher(teacherName) {
+    // Hoca adının Arapçasını bul (bağlantıda yoksa hoca listelerinden)
+    function teacherArabic(name, ar) {
+      if (ar) return ar;
+      for (const r of DATA) { const t = r.tc.find(x => x.h === name && x.ha); if (t) return t.ha; }
+      return '';
+    }
+    // Arapça ad tek bir ana kayda denk geliyorsa o kaydı döndür
+    function recordByArabic(ar) {
+      const k = searchKey(ar);
+      if (!k) return null;
+      const hits = DATA.filter(r => r._arabicKey === k);
+      return hits.length === 1 ? hits[0] : null;
+    }
+    function jumpToTeacher(teacherName, teacherAr) {
       const norm = normTr(teacherName);
       const key = searchKey(teacherName);
-      const exact = DATA.find(r => normTr(r.n.split('(')[0]) === norm || (r._arabicNorm && r._arabicNorm === norm) || (key && r._nameKeyMain === key)) ||
+      const exact = recordByArabic(teacherArabic(teacherName, teacherAr)) || DATA.find(r => normTr(r.n.split('(')[0]) === norm || (r._arabicNorm && r._arabicNorm === norm) || (key && r._nameKeyMain === key)) ||
                     DATA.find(r => norm.length > 5 && (r._nameNorm.includes(norm) || (r._arabicNorm && r._arabicNorm.includes(norm))));
       if (exact) {
         openNarratorModal(exact.id);
@@ -3348,7 +3368,7 @@
         }
         const tBtn = e.target.closest('[data-jump-teacher]');
         if (tBtn) {
-          jumpToTeacher(tBtn.dataset.jumpTeacher);
+          jumpToTeacher(tBtn.dataset.jumpTeacher, tBtn.dataset.jumpAr);
           return;
         }
         const sBtn = e.target.closest('[data-jump-id]');
@@ -3440,7 +3460,7 @@
       // Analiz liderlik tıklamaları
       document.getElementById('view-analytics').addEventListener('click', e => {
         const tBtn = e.target.closest('[data-jump-teacher]');
-        if (tBtn) { jumpToTeacher(tBtn.dataset.jumpTeacher); return; }
+        if (tBtn) { jumpToTeacher(tBtn.dataset.jumpTeacher, tBtn.dataset.jumpAr); return; }
         const nBtn = e.target.closest('[data-open-id]');
         if (nBtn) openNarratorModal(nBtn.dataset.openId);
       });
