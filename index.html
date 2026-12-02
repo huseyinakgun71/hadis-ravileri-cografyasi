@@ -270,6 +270,17 @@
           </div>
         </div>
 
+        <!-- Arama Kapsamı Seçici -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Arama Kapsamı">
+            <span data-i18n="searchScopeLabel" class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mr-1">Arama Kapsamı:</span>
+            <button type="button" data-search-scope="all" data-i18n="scopeAll" class="search-scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-deepTeal text-white transition">Tümü (Râvi + Hoca + Belde)</button>
+            <button type="button" data-search-scope="name" data-i18n="scopeName" class="search-scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">Sadece Râvi Adı</button>
+            <button type="button" data-search-scope="teacher" data-i18n="scopeTeacher" class="search-scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition">Sadece Hocaları</button>
+          </div>
+          <span id="searchScopeHint" class="text-[11px] text-slate-500 hidden"></span>
+        </div>
+
         <!-- Hızlı Tabaka Filtre Çubuğu -->
         <div class="pt-3 border-t border-stone-100">
           <div id="tabakaPills" class="flex flex-wrap xl:flex-nowrap items-center justify-between gap-1 -mx-1" role="group" aria-label="Tabaka Filtresi"></div>
@@ -318,6 +329,7 @@
           <i data-lucide="search-x" class="w-10 h-10 text-stone-300 mx-auto mb-3"></i>
           <p data-i18n="emptyTitle" class="font-medium text-slate-700">Seçilen kriterlere uygun râvi bulunamadı.</p>
           <p data-i18n="emptyDesc" class="text-xs text-slate-500 mt-1">Arama terimini değiştirmeyi veya filtreleri sıfırlamayı deneyebilirsiniz.</p>
+          <div id="emptySuggestion" class="hidden mt-3"></div>
         </div>
       </div>
 
@@ -965,14 +977,17 @@
       "Diğer": "#4F46E5"
     };
 
-    // Türkçe + şapkalı harf normalizasyonu
+    // Türkçe + şapkalı harf + Arapça imlâ normalizasyonu (أإآٱ→ا, ى→ي, ة→ه, hareke/tatvîl temizliği)
     function normTr(str) {
       if (!str) return "";
       return String(str)
         .toLocaleLowerCase('tr-TR')
         .replace(/ı/g, 'i')
         .normalize('NFD')
-        .replace(/[\u0300-\u036f\u064B-\u0652\u0670]/g, '')
+        .replace(/[\u0300-\u036f\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
         .replace(/[‘’'`´ʿʾ]/g, '')
         .replace(/\s+/g, ' ')
         .trim();
@@ -1051,17 +1066,23 @@
       return normTr(str).replace(/[?.!]/g, '').replace(/\s+/g, ' ').trim();
     }
 
-    // Ön-işlenmiş arama metinleri
+    // Ön-işlenmiş arama metinleri (alan bazlı)
     const DATA = RAW_DATA.map(r => {
-      const searchBlob = normTr([
-        r.n,
-        r.a,
-        r.c,
-        r.v.join(' '),
-        r.tc.map(t => t.h + ' ' + t.s).join(' ')
-      ].join(' '));
+      const nameNorm = normTr(r.n);
+      const arabicNorm = normTr(r.a);
+      const nameSearch = (nameNorm + ' ' + arabicNorm).trim();
+      const citySearch = normTr([r.c, r.v.join(' ')].join(' '));
+      const teacherNorms = r.tc.map(t => ({ h: t.h, s: t.s, hn: normTr(t.h), sn: normTr(t.s) }));
+      const teacherSearch = teacherNorms.map(t => t.hn + ' ' + t.sn).join(' ').trim();
+      const searchBlob = [nameSearch, citySearch, teacherSearch].filter(Boolean).join(' ');
       return {
         ...r,
+        _nameNorm: nameNorm,
+        _arabicNorm: arabicNorm,
+        _nameSearch: nameSearch,
+        _citySearch: citySearch,
+        _teacherNorms: teacherNorms,
+        _teacherSearch: teacherSearch,
         _search: searchBlob,
         _nisbetNorm: normTr(r.c),
         _visitedNorm: r.v.map(normTr),
@@ -1075,6 +1096,7 @@
     const state = {
       activeTab: 'database',
       search: '',
+      searchScope: 'all',
       tabaka: 'all',
       nisbetCity: 'all',
       visitedCity: 'all',
@@ -1206,6 +1228,15 @@
       });
     }
 
+    // Arama eşleşme önceliği (0: tam ad, 1: ad içinde, 2: belde, 3: hoca)
+    function searchMatchRank(r, q) {
+      if (!q) return 0;
+      if (r._nameNorm === q || r._arabicNorm === q) return 0;
+      if (r._nameSearch.includes(q)) return 1;
+      if (r._citySearch.includes(q)) return 2;
+      return 3;
+    }
+
     // Filtrelenmiş Veriyi Hesapla
     function getFilteredData() {
       const q = normTr(state.search);
@@ -1221,7 +1252,15 @@
           const vMatch = r.v.some(vc => mapToCanonicalCity(vc) === state.mapCityFilter);
           if (nCanon !== state.mapCityFilter && !vMatch) return false;
         }
-        if (q && !r._search.includes(q)) return false;
+        if (q) {
+          if (state.searchScope === 'name') {
+            if (!r._nameSearch.includes(q)) return false;
+          } else if (state.searchScope === 'teacher') {
+            if (!r._teacherSearch.includes(q)) return false;
+          } else {
+            if (!r._search.includes(q)) return false;
+          }
+        }
         return true;
       });
 
@@ -1231,6 +1270,8 @@
         res = res.slice().sort((a, b) => b.v.length - a.v.length || a.id - b.id);
       } else if (state.sortBy === 'name_asc') {
         res = res.slice().sort((a, b) => a.n.localeCompare(b.n, 'tr'));
+      } else if (q && state.searchScope === 'all') {
+        res = res.slice().sort((a, b) => searchMatchRank(a, q) - searchMatchRank(b, q) || a.id - b.id);
       }
       return res;
     }
@@ -1258,6 +1299,15 @@
       document.getElementById('activeFilterSummary').textContent = parts.length ? `• ${parts.join(' | ')}` : '';
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search.trim());
 
+      // Arama kapsamı düğme stilleri
+      document.querySelectorAll('.search-scope-btn').forEach(btn => {
+        const act = btn.dataset.searchScope === state.searchScope;
+        btn.classList.toggle('bg-deepTeal', act);
+        btn.classList.toggle('text-white', act);
+        btn.classList.toggle('bg-stone-100', !act);
+        btn.classList.toggle('text-slate-700', !act);
+      });
+
       // Tabaka pill stilleri
       document.querySelectorAll('.tabaka-pill').forEach(btn => {
         const active = btn.dataset.tabaka === String(state.tabaka);
@@ -1273,11 +1323,33 @@
       const tbody = document.getElementById('narratorTableBody');
       const emptyEl = document.getElementById('emptyState');
 
+      const qNorm = normTr(state.search);
+      const emptySug = document.getElementById('emptySuggestion');
       if (total === 0) {
         tbody.innerHTML = '';
         emptyEl.classList.remove('hidden');
+        if (emptySug) {
+          if (qNorm && state.searchScope === 'name') {
+            const teacherHits = DATA.filter(r => r._teacherSearch.includes(qNorm)).length;
+            if (teacherHits > 0) {
+              emptySug.innerHTML = `<button type="button" id="switchToTeacherScopeBtn" class="px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/70 text-xs font-semibold transition">${
+                en
+                  ? `Not among the 702 indexed narrators, but appears as a teacher for ${teacherHits} narrator(s) — Show students`
+                  : `702 râvi arasında ana kayıt olarak bulunamadı; ancak ${teacherHits} râvinin hoca listesinde geçiyor — Talebelerini göster`
+              }</button>`;
+              emptySug.classList.remove('hidden');
+            } else {
+              emptySug.classList.add('hidden');
+              emptySug.innerHTML = '';
+            }
+          } else {
+            emptySug.classList.add('hidden');
+            emptySug.innerHTML = '';
+          }
+        }
       } else {
         emptyEl.classList.add('hidden');
+        if (emptySug) { emptySug.classList.add('hidden'); emptySug.innerHTML = ''; }
         const start = (state.page - 1) * state.pageSize;
         const slice = filtered.slice(start, start + state.pageSize);
         tbody.innerHTML = slice.map(r => {
@@ -1287,12 +1359,25 @@
           ).join(' ');
           const extraCount = r.v.length > 3 ? `<span class="inline-block px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-800 text-[11px] font-medium">+${r.v.length - 3}</span>` : '';
 
+          // Arama eşleşme kaynağı etiketi (özellikle hoca listesi üzerinden eşleştiyse net göster)
+          let matchBadge = '';
+          if (qNorm && !r._nameSearch.includes(qNorm)) {
+            const matchedTeachers = r._teacherNorms.filter(t => t.hn.includes(qNorm) || t.sn.includes(qNorm)).map(t => t.h);
+            if (matchedTeachers.length > 0 && (state.searchScope === 'teacher' || !r._citySearch.includes(qNorm))) {
+              const tLabel = matchedTeachers.slice(0, 2).join(', ') + (matchedTeachers.length > 2 ? ` +${matchedTeachers.length - 2}` : '');
+              matchBadge = `<div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 border border-amber-200/70 text-[11px] font-medium">${en ? 'Teacher match' : 'Hoca listesinde'}: <span class="font-semibold">${escapeHtml(tLabel)}</span></div>`;
+            } else if (r._citySearch.includes(qNorm)) {
+              matchBadge = `<div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-teal-50 text-teal-900 border border-teal-200/70 text-[11px] font-medium">${en ? 'City match' : 'Belde eşleşmesi'}</div>`;
+            }
+          }
+
           return `
             <tr class="hover:bg-parchment/80 transition cursor-pointer group" data-narrator-id="${r.id}">
               <td class="py-3 px-4 text-xs font-mono text-slate-400">${r.id}</td>
               <td class="py-3 px-4">
                 <div class="font-semibold text-slate-900 group-hover:text-deepTeal">${escapeHtml(r.n)}</div>
                 ${r.a ? `<div dir="rtl" class="font-arabic text-base text-slate-500 text-left leading-snug">${escapeHtml(r.a)}</div>` : ''}
+                ${matchBadge}
               </td>
               <td class="py-3 px-3">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-200/70 whitespace-nowrap">
@@ -3043,16 +3128,17 @@
       `).join('');
     }
 
-    // Hoca Adından Profil Bul veya Arama Yap
+    // Hoca Adından Profil Bul veya Talebelerini Listele
     function jumpToTeacher(teacherName) {
       const norm = normTr(teacherName);
-      const exact = DATA.find(r => normTr(r.n.split('(')[0]) === norm) ||
-                    DATA.find(r => normTr(r.n).includes(norm) && norm.length > 5);
+      const exact = DATA.find(r => normTr(r.n.split('(')[0]) === norm || (r._arabicNorm && r._arabicNorm === norm)) ||
+                    DATA.find(r => norm.length > 5 && (r._nameNorm.includes(norm) || (r._arabicNorm && r._arabicNorm.includes(norm))));
       if (exact) {
         openNarratorModal(exact.id);
       } else {
         closeNarratorModal();
         state.search = teacherName;
+        state.searchScope = 'teacher';
         state.tabaka = 'all';
         state.nisbetCity = 'all';
         state.visitedCity = 'all';
@@ -3063,7 +3149,9 @@
         document.getElementById('visitedSelect').value = 'all';
         switchTab('database');
         renderDatabase();
-        showToast(currentLang === 'en' ? `Searched the database for "${teacherName}".` : `"${teacherName}" için veri tabanında arama yapıldı.`);
+        showToast(currentLang === 'en'
+          ? `"${teacherName}" is not among the 702 narrators; showing narrators who transmitted from them.`
+          : `"${teacherName}" 702 râvi arasında ana kayıt olarak yer almıyor; kendisinden rivayet alan talebeler listelendi.`);
       }
     }
 
@@ -3113,8 +3201,23 @@
         state.page = 1;
         renderDatabase();
       });
+      document.querySelectorAll('.search-scope-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.searchScope = btn.dataset.searchScope;
+          state.page = 1;
+          renderDatabase();
+        });
+      });
+      document.getElementById('emptyState').addEventListener('click', e => {
+        if (e.target.closest('#switchToTeacherScopeBtn')) {
+          state.searchScope = 'teacher';
+          state.page = 1;
+          renderDatabase();
+        }
+      });
       document.getElementById('resetFiltersBtn').addEventListener('click', () => {
         state.search = '';
+        state.searchScope = 'all';
         state.tabaka = 'all';
         state.nisbetCity = 'all';
         state.visitedCity = 'all';
@@ -3348,6 +3451,10 @@
         kpiNarrationsLabel: "Rivayet Toplamı",
         kpiNarrationsSub: "Cevâmiu'l-kelim Verisi",
         searchPlaceholder: "Râvi adı, Arapça isim, şehir veya hoca ara (örn. Buhârî, Medine, Şu'be)...",
+        searchScopeLabel: "Arama Kapsamı:",
+        scopeAll: "Tümü (Râvi + Hoca + Belde)",
+        scopeName: "Sadece Râvi Adı",
+        scopeTeacher: "Sadece Hocaları",
         nisbetAll: "Nisbet: Tümü",
         visitedAll: "Gittiği Belde: Tümü",
         sortId: "Sırala: Tezkire Tabaka Sırası",
@@ -3448,6 +3555,10 @@
         kpiNarrationsLabel: "Total Narrations",
         kpiNarrationsSub: "Jawāmiʿ al-Kalim & Sahāba",
         searchPlaceholder: "Search narrator, Arabic name, city, or teacher (e.g. Buhârî, Medine)...",
+        searchScopeLabel: "Search Scope:",
+        scopeAll: "All (Narrator + Teacher + City)",
+        scopeName: "Narrator Name Only",
+        scopeTeacher: "Teachers Only",
         nisbetAll: "Origin City: All",
         visitedAll: "Visited City: All",
         sortId: "Sort: Tabaqāt Order",
