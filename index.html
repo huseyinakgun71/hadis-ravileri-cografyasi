@@ -1765,11 +1765,11 @@
       document.getElementById('modalDeath').textContent = r.d || unspec;
       document.getElementById('modalNisbet').textContent = r.c || unspec;
       const rivEl = document.getElementById('modalTotalRivayet');
-      if (r.t === 1 && r.tr > 0 && r.ahmed !== undefined) {
-        rivEl.innerHTML = `${r.tr.toLocaleString(locale)} <span class="text-[11px] font-normal text-slate-500">(${isEn ? 'Baqī' : 'Bakî'}) · ${r.ahmed.toLocaleString(locale)} (${isEn ? 'Aḥmad' : 'Ahmed'})</span>`;
+      if (r.t === 1 && r.tr > 0 && r.ks !== undefined) {
+        rivEl.innerHTML = `${r.tr.toLocaleString(locale)} <span class="text-[11px] font-normal text-slate-500">(${isEn ? 'Baqī' : 'Bakî'})</span>`;
         rivEl.title = isEn
-          ? `Hadis Rivayet Coğrafyası (2nd ed.) — Baqī b. Makhlad: ${r.tr.toLocaleString(locale)}, Aḥmad b. Ḥanbal: ${r.ahmed.toLocaleString(locale)}, Kutub al-Sitta (unique): ${r.ks.toLocaleString(locale)}`
-          : `Hadis Rivayet Coğrafyası (2. Baskı) — Bakî b. Mahled: ${r.tr.toLocaleString(locale)}, Ahmed b. Hanbel: ${r.ahmed.toLocaleString(locale)}, Kütüb-i Sitte (tekrarsız): ${r.ks.toLocaleString(locale)}`;
+          ? `Hadis Rivayet Coğrafyası (2nd ed.) — Baqī b. Makhlad: ${r.tr.toLocaleString(locale)}, Kutub al-Sitta (unique): ${r.ks.toLocaleString(locale)}`
+          : `Hadis Rivayet Coğrafyası (2. Baskı) — Bakî b. Mahled: ${r.tr.toLocaleString(locale)}, Kütüb-i Sitte (tekrarsız): ${r.ks.toLocaleString(locale)}`;
       } else {
         rivEl.textContent = r.tr > 0 ? r.tr.toLocaleString(locale) : (isEn ? 'No record' : 'Kayıt yok');
         rivEl.title = '';
