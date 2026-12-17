@@ -750,6 +750,50 @@
         </div>
       </div>
 
+      <!-- Atıf ve Lisans -->
+      <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-3">
+          <h2 data-i18n="aboutCitationTitle" class="font-serif text-lg font-bold text-deepTeal">Atıf</h2>
+          <span data-i18n="aboutCitationBadge" class="px-2.5 py-1 rounded-full bg-parchmentDark text-xs font-medium text-deepTeal">İSNAD &amp; APA 7</span>
+        </div>
+
+        <div class="space-y-3">
+          <div class="space-y-1.5">
+            <div data-i18n="aboutCitationIsnadLabel" class="text-xs font-medium text-slate-500">İSNAD Atıf Sistemi</div>
+            <div class="bg-parchment rounded-xl border border-stone-200/70 px-4 py-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p id="aboutCiteIsnad"></p>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div data-i18n="aboutCitationApaLabel" class="text-xs font-medium text-slate-500">APA 7</div>
+            <div class="bg-parchment rounded-xl border border-stone-200/70 px-4 py-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p id="aboutCiteApa"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button id="copyAboutIsnadBtn" type="button" class="px-3.5 py-2 text-xs font-semibold text-deepTeal bg-white border border-stone-200 rounded-xl hover:bg-parchment transition-colors inline-flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span data-i18n="aboutCitationCopyIsnad">İSNAD atfını kopyala</span>
+          </button>
+          <button id="copyAboutApaBtn" type="button" class="px-3.5 py-2 text-xs font-semibold text-deepTeal bg-white border border-stone-200 rounded-xl hover:bg-parchment transition-colors inline-flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span data-i18n="aboutCitationCopyApa">APA atfını kopyala</span>
+          </button>
+        </div>
+
+        <div id="aboutCiteFallbackBox" class="hidden space-y-1.5 pt-1">
+          <label for="aboutCiteFallbackInput" data-i18n="aboutCitationFallbackLabel" class="block text-xs text-slate-500">Otomatik kopyalama engellendiyse metni buradan seçip kopyalayabilirsiniz:</label>
+          <textarea id="aboutCiteFallbackInput" rows="2" readonly class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-slate-700"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-stone-100 text-xs text-slate-600 leading-relaxed" data-i18n-html="aboutCitationLicense">
+          <strong class="text-deepTeal">Lisans:</strong> Bu veri tabanı <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="underline font-medium text-deepTeal">Creative Commons Atıf-GayriTicari 4.0 Uluslararası (CC BY-NC 4.0)</a> lisansı ile sunulmaktadır; kaynak göstermek şartıyla ticari olmayan akademik ve eğitsel kullanımlara açıktır.
+        </div>
+      </div>
+
       <!-- Gereç ve Yöntem -->
       <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-6 space-y-4">
         <h2 data-i18n="aboutMethodTitle" class="font-serif text-lg font-bold text-deepTeal">Gereç, Yöntem ve Temel Metodolojik Tespitler</h2>
@@ -3406,6 +3450,28 @@
         }
       });
 
+      const copyAboutIsnadBtn = document.getElementById('copyAboutIsnadBtn');
+      if (copyAboutIsnadBtn) {
+        copyAboutIsnadBtn.addEventListener('click', () => {
+          const cites = getAboutCitations(currentLang);
+          copyAboutCitationText(
+            cites.isnadText,
+            currentLang === 'en' ? 'ISNAD citation copied to clipboard.' : 'İSNAD atfı panoya kopyalandı.'
+          );
+        });
+      }
+
+      const copyAboutApaBtn = document.getElementById('copyAboutApaBtn');
+      if (copyAboutApaBtn) {
+        copyAboutApaBtn.addEventListener('click', () => {
+          const cites = getAboutCitations(currentLang);
+          copyAboutCitationText(
+            cites.apaText,
+            currentLang === 'en' ? 'APA 7 citation copied to clipboard.' : 'APA 7 atfı panoya kopyalandı.'
+          );
+        });
+      }
+
       // Harita kontrolleri
       document.querySelectorAll('.map-metric-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3552,6 +3618,100 @@
       document.body.removeChild(ta);
     }
 
+    function getLiveCitationUrl() {
+      try {
+        const href = window.location && window.location.href ? window.location.href : '';
+        if (/^https?:\/\//i.test(href) && !/localhost|127\.0\.0\.1|googleusercontent|usercontent/i.test(href)) {
+          return href.split('#')[0];
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function getAboutCitations(lang) {
+      const isEn = lang === 'en';
+      const liveUrl = getLiveCitationUrl();
+      const now = new Date();
+      const accessDate = now.toLocaleDateString(isEn ? 'en-US' : 'tr-TR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      if (isEn) {
+        const urlIsnadHtml = liveUrl ? ` Accessed ${accessDate}. ${liveUrl}` : '';
+        const urlIsnadText = liveUrl ? ` Accessed ${accessDate}. ${liveUrl}` : '';
+        const urlApa = liveUrl ? ` ${liveUrl}` : '';
+        return {
+          isnadHtml: `Akgün, Hüseyin – Elçi, Reha – Demirtürk, Muhammet Fatih. <em>Geography of Hadith Narrators Database</em> (OMU BAP Project No: PYO.ILH.1908.22.004). Samsun: Ondokuz Mayıs University, 2023–2026.${urlIsnadHtml}`,
+          isnadText: `Akgün, Hüseyin – Elçi, Reha – Demirtürk, Muhammet Fatih. Geography of Hadith Narrators Database (OMU BAP Project No: PYO.ILH.1908.22.004). Samsun: Ondokuz Mayıs University, 2023–2026.${urlIsnadText}`,
+          apaHtml: `Akgün, H., Elçi, R., &amp; Demirtürk, M. F. (2023–2026). <em>Geography of Hadith Narrators Database</em> (Project No: PYO.ILH.1908.22.004) [Data set]. Ondokuz Mayıs University.${urlApa}`,
+          apaText: `Akgün, H., Elçi, R., & Demirtürk, M. F. (2023–2026). Geography of Hadith Narrators Database (Project No: PYO.ILH.1908.22.004) [Data set]. Ondokuz Mayıs University.${urlApa}`
+        };
+      }
+
+      const urlIsnadHtml = liveUrl ? ` Erişim ${accessDate}. ${liveUrl}` : '';
+      const urlIsnadText = liveUrl ? ` Erişim ${accessDate}. ${liveUrl}` : '';
+      const urlApa = liveUrl ? ` ${liveUrl}` : '';
+      return {
+        isnadHtml: `Akgün, Hüseyin – Elçi, Reha – Demirtürk, Muhammet Fatih. <em>Hadis Râvileri Coğrafyası Veri Tabanı</em> (OMÜ BAP Proje No: PYO.ILH.1908.22.004). Samsun: Ondokuz Mayıs Üniversitesi, 2023–2026.${urlIsnadHtml}`,
+        isnadText: `Akgün, Hüseyin – Elçi, Reha – Demirtürk, Muhammet Fatih. Hadis Râvileri Coğrafyası Veri Tabanı (OMÜ BAP Proje No: PYO.ILH.1908.22.004). Samsun: Ondokuz Mayıs Üniversitesi, 2023–2026.${urlIsnadText}`,
+        apaHtml: `Akgün, H., Elçi, R., &amp; Demirtürk, M. F. (2023–2026). <em>Hadis Râvileri Coğrafyası Veri Tabanı</em> (Proje No: PYO.ILH.1908.22.004) [Veri seti]. Ondokuz Mayıs Üniversitesi.${urlApa}`,
+        apaText: `Akgün, H., Elçi, R., & Demirtürk, M. F. (2023–2026). Hadis Râvileri Coğrafyası Veri Tabanı (Proje No: PYO.ILH.1908.22.004) [Veri seti]. Ondokuz Mayıs Üniversitesi.${urlApa}`
+      };
+    }
+
+    function renderAboutCitations() {
+      const cites = getAboutCitations(currentLang);
+      const isnadEl = document.getElementById('aboutCiteIsnad');
+      const apaEl = document.getElementById('aboutCiteApa');
+      if (isnadEl) isnadEl.innerHTML = cites.isnadHtml;
+      if (apaEl) apaEl.innerHTML = cites.apaHtml;
+    }
+
+    function showAboutCiteFallback(text) {
+      const box = document.getElementById('aboutCiteFallbackBox');
+      const input = document.getElementById('aboutCiteFallbackInput');
+      if (box && input) {
+        input.value = text;
+        box.classList.remove('hidden');
+        input.focus();
+        input.select();
+      }
+    }
+
+    function copyAboutCitationText(text, successMsg) {
+      const runFallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (e) {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+        if (copied) {
+          showToast(successMsg);
+        } else {
+          showAboutCiteFallback(text);
+          showToast(currentLang === 'en' ? 'Select and copy the citation below.' : 'Atfı aşağıdaki kutudan seçip kopyalayabilirsiniz.');
+        }
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(runFallback);
+      } else {
+        runFallback();
+      }
+    }
+
 
     // ==================== ÇOK DİLLİ ARAYÜZ (TR / EN) ====================
     let currentLang = 'tr';
@@ -3657,6 +3817,14 @@
         miniMapOrigin: "Nisbet Şehri",
         miniMapVisited: "Gidilen / Yaşanan Belde",
         miniMapHint: "Şehre tıklayarak o beldenin râvilerini filtreleyebilirsiniz",
+        aboutCitationTitle: "Atıf",
+        aboutCitationBadge: "İSNAD & APA 7",
+        aboutCitationIsnadLabel: "İSNAD Atıf Sistemi",
+        aboutCitationApaLabel: "APA 7",
+        aboutCitationCopyIsnad: "İSNAD atfını kopyala",
+        aboutCitationCopyApa: "APA atfını kopyala",
+        aboutCitationFallbackLabel: "Otomatik kopyalama engellendiyse metni buradan seçip kopyalayabilirsiniz:",
+        aboutCitationLicense: '<strong class="text-deepTeal">Lisans:</strong> Bu veri tabanı <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="underline font-medium text-deepTeal">Creative Commons Atıf-GayriTicari 4.0 Uluslararası (CC BY-NC 4.0)</a> lisansı ile sunulmaktadır; kaynak göstermek şartıyla ticari olmayan akademik ve eğitsel kullanımlara açıktır.',
         methodCard4Title: "İlk 10 Hoca Sınırı & Proje Sonrası Güncelleme",
         methodCard4Body: "Her râvi için <em>Cevâmiu'l-kelim</em> verilerine göre en çok hadis rivayet ettiği <strong>en fazla 10 hocası</strong> esas alınmıştır. İlk aşamada eksik kalan hoca sayıları ile birlikte tespit edilen bazı hata ve eksikler proje sonrasında düzeltilip tamamlanarak güncel veri tabanına işlenmiştir (toplam <strong>6.922</strong> hoca–talebe bağlantısı). 1. tabakadaki 23 sahâbînin tekrarlarıyla toplam rivayet sayıları <em>Hadis Rivayet Coğrafyası</em> (2. Baskı) kitabından aktarılmış, sahâbenin birbirinden yaptığı rivayetlere dair hoca kayıtları da tabloya eklenmiştir."
       },
@@ -3761,6 +3929,14 @@
         miniMapOrigin: "Origin City (Nisba)",
         miniMapVisited: "Visited / Resided City",
         miniMapHint: "Click any city to filter narrators from that location",
+        aboutCitationTitle: "Citation",
+        aboutCitationBadge: "ISNAD & APA 7",
+        aboutCitationIsnadLabel: "ISNAD Citation Style",
+        aboutCitationApaLabel: "APA 7",
+        aboutCitationCopyIsnad: "Copy ISNAD citation",
+        aboutCitationCopyApa: "Copy APA citation",
+        aboutCitationFallbackLabel: "If automatic copying is blocked, select and copy the citation below:",
+        aboutCitationLicense: '<strong class="text-deepTeal">License:</strong> This database is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="underline font-medium text-deepTeal">Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)</a>; it may be used, shared, and adapted for non-commercial scholarly purposes with proper attribution.',
         methodCard4Title: "Top-10 Teacher Cap & Post-Project Revision",
         methodCard4Body: "Each narrator's transmission network is scoped to <strong>at most the 10 teachers</strong> from whom they narrated the most hadiths according to <em>Jawāmiʿ al-Kalim</em>. Initially incomplete teacher counts, along with certain errors and omissions, were subsequently corrected and completed after the project (totaling <strong>6,922</strong> teacher–student links). For the 23 Companions in Generation 1, total narration counts (incl. repeats) are drawn from <em>Hadis Rivayet Coğrafyası</em> (2nd ed.), alongside their peer-Companion teacher records."
       }
@@ -3850,6 +4026,7 @@
       if (chartsInitialized) initAnalytics();
       if (insightsInitialized) initInsights();
       renderTabakaFindings();
+      renderAboutCitations();
       if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
       if (state.selectedNarratorId) openNarratorModal(state.selectedNarratorId);
     }
@@ -3858,6 +4035,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       populateFilterControls();
       renderTabakaFindings();
+      renderAboutCitations();
       bindEvents();
       renderDatabase();
       document.querySelectorAll('.site-lang-btn').forEach(btn => {
