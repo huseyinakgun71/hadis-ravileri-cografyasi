@@ -22,9 +22,10 @@ For the science of hadith, it is important to know the cities and settlements wh
 | ----- | ----- | 
 | **Kapsam** | *Tezkiretü'l-huffâz* 1–10. Tabaka (Nesâî'ye kadar) | 
 | **İşlenen Râvi Sayısı** | 702 râvi | 
-| **Farklı Belde / Şehir** | 142 yerleşim ve bölge | 
+| **Farklı Belde / Şehir** | 152 yerleşim ve bölge | 
 | **Hoca–Talebe Bağlantısı** | 6.922 kayıt (râvi başına en fazla ilk 10 hoca; proje sonrası tamamlanmış güncel veri) | 
-| **Toplam Rivayet Kaydı** | 333.647 (2–10. tabakalar: 312.154 *Cevâmiu'l-kelim*; 1. tabaka Sahâbe: 21.493 Bakî b. Mahled / *Hadis Rivayet Coğrafyası*) | 
+| **İlk 10 Hocadan Rivayet** | 313.647 (*Cevâmiu'l-kelim*, tekrarsız; 6.922 hoca–talebe bağlantısının toplamı) |
+| **Sahâbenin Toplam Rivayeti** | 21.493 (1. tabaka, 23 sahâbî; Bakî b. Mahled, tekrarlarıyla / *Hadis Rivayet Coğrafyası*) | 
 
 ### Tabakalara Göre Râvi Dağılımı
 
@@ -45,13 +46,15 @@ For the science of hadith, it is important to know the cities and settlements wh
 
 * **Neden En Fazla 10 Hoca?** Râvilerin bütün hocalarını tek tek işlemek yerine *Cevâmiu'l-kelim* verilerine göre en çok rivayet aldıkları **ilk 10 hoca** esas alınmıştır. Bu sınırlandırma, modüler Excel ve veri tabanı yapısını koruyarak her râvinin ana rivayet omurgasını ve bölgelerarası bilgi akış yönünü standart ve karşılaştırılabilir biçimde ortaya koymak amacıyla uygulanmıştır. Projenin ilk aşamasında eksik kalan râvi hoca sayıları ile birlikte tespit edilen bazı hata ve eksikler **proje sonrasında düzeltilip tamamlanarak** güncel veri tabanına işlenmiştir (toplam bağlantı sayısı 4.655'ten 6.922'ye yükselmiştir).
 
+* **Rivayet Sayıları Neyi Gösterir?** 2–10. tabakalarda gösterilen sayı, râvinin bütün rivayetlerinin toplamı değil, listelenen en fazla 10 hocasından tekrarsız rivayetlerinin toplamıdır. Aynı hadis birden çok hocadan alınmışsa her hoca için ayrı sayılır. 1. tabakada ise sahâbînin tekrarlarıyla toplam rivayet sayısı verilir. Bu iki ölçü birbiriyle karşılaştırılamaz.
+
 * **Sahâbe Kuşağı (1. Tabaka):** 23 sahâbînin tekrarlarıyla toplam rivayet sayıları Hüseyin Akgün'ün *Hadis Rivayet Coğrafyası* (2. Baskı, EK-1) çalışmasındaki Bakî b. Mahled ve Ahmed b. Hanbel verilerinden aktarılmış, sahâbenin birbirinden yaptığı rivayetlere dair hoca kayıtları da proje sonrası güncellemeyle tabloya eklenmiştir.
 
 ## Web Uygulaması Özellikleri
 
 Tek dosyalı (`index.html`) ve sunucu gerektirmeyen uygulama, Türkçe/İngilizce arayüz seçeneğiyle şu beş ana modülden oluşur:
 
-1. **Veri Tabanı (702 Râvi):** Türkçe ve Arapça isim, tabaka (1–10), nisbet şehri, gidilen belde ve hoca adına göre anlık arama/filtreleme (arama kapsamı: tümü, yalnızca râvi veya yalnızca hocalar); tabaka sırası, rivayet kaydı, belde ziyareti veya alfabeye göre sıralama; doğum/vefat tarihi, hocaları ve rivayet sayılarını gösteren detaylı râvi profil penceresi; bir râviden rivayet alan hâfızları gösteren ters talebe araması; künye kopyalama ve filtrelenmiş sonuçları CSV olarak dışa aktarma.
+1. **Veri Tabanı (702 Râvi):** Türkçe ve Arapça isim, tabaka (1–10), nisbet şehri, gidilen belde ve hoca adına göre anlık arama/filtreleme (arama kapsamı: tümü, yalnızca râvi veya yalnızca hocalar); tabaka sırası, rivayet kaydı, belde ziyareti veya alfabeye göre sıralama; doğum/vefat tarihi, hocaları ve rivayet sayılarını gösteren detaylı râvi profil penceresi; bir râviden rivayet alan hâfızları gösteren ters talebe araması; künye kopyalama ve filtrelenmiş sonuçları, rivayet sayısının hangi ölçüye dayandığını belirten sütunla birlikte CSV olarak dışa aktarma.
 
 2. **Coğrafi Atlas:** Endülüs'ten (Kurtuba) Mâverâünnehir'e (Buhârâ, Belh, Merv) uzanan etkileşimli vektör harita üzerinde 21 temel ilim merkezi, nisbet edilen râvi veya ziyaret/rihle yoğunluğu göstergesi, tabaka süzgeci, şehirler arası rivayet/rihle yayları ve tabakalar arası tarihsel kayışı gösteren animasyonlu zaman çizelgesi ("Tabakaları Oynat").
 
@@ -97,7 +100,7 @@ Bu proje harici sunucu veya derleme adımı gerektirmez:
 
 ## Kaynakça
 
-* Akgün, Hüseyin, *Hadis Rivayet Coğrafyası*, İstanbul: İfav, 2019.
+* Akgün, Hüseyin, *Hadis Rivayet Coğrafyası*, İstanbul: İfav, 2. Baskı, 2023.
 
 * Akgün, Hüseyin, *Sahâbe Coğrafyası*, Gece Kitaplığı, 2015.
 
